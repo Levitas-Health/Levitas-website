@@ -42,11 +42,11 @@ export function Footer() {
             {COMPANY}
           </a>
           <p>
-            <a href={SITE_URL}>doomhealth.com</a>
+            <a href={SITE_URL}>levitas.health</a>
             <span> · Mountain View · San Francisco</span>
           </p>
           <p className="legal">
-            doomhealth supports clinicians and patients. It does not diagnose,
+            levitas supports clinicians and patients. It does not diagnose,
             prescribe, or replace clinical judgment. Medication requests and
             supply orders go to the practice. Patients should talk with their
             clinician before changing treatment. Remote patient monitoring

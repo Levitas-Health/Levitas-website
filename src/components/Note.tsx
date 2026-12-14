@@ -23,7 +23,7 @@ export function Note() {
             The draft follows the practice's template. The year shows up in
             the note, beside the sentence it supports, with linked evidence.
             The clinician verifies and approves each section, then signs.
-            doomhealth writes the result back to the EHR.
+            levitas writes the result back to the EHR.
           </p>
           <p className="hero-actions">
             <a className="btn" href={AMBIENT_URL}>
@@ -43,7 +43,7 @@ export function Note() {
             </li>
             <li>
               <strong>Unlimited custom templates.</strong>
-              A practice can keep as many templates as it uses. doomhealth
+              A practice can keep as many templates as it uses. levitas
               drafts into that structure, section by section.
             </li>
           </ul>

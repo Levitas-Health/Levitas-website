@@ -36,7 +36,7 @@ export function DayTimeline() {
     <section id="day" className="day-timeline" aria-labelledby="day-title">
       <div className="wrap">
         <header className="section-head" data-reveal>
-          <p className="kicker">A day with doomhealth</p>
+          <p className="kicker">A day with levitas</p>
           <h2 id="day-title">
             A day in your practice, <em>with the work done.</em>
           </h2>

@@ -148,7 +148,7 @@ function MissionPage() {
           <li><strong>Evidence shown, never asserted.</strong> If a claim can’t be traced to its source, it doesn’t reach the chart.</li>
         </ul>
         <p>
-          Today, doomhealth starts with the chart and what the patient records in the app.
+          Today, levitas starts with the chart and what the patient records in the app.
           The mission is the rest of the year — every signal, in front of the clinician,
           before the prescription.
         </p>
@@ -520,7 +520,7 @@ function ComparePage() {
 
       <div className="vendor-grid" data-reveal aria-label="The scribes compared">
         <article className="vendor-card vendor-card--ambient">
-          <p className="tool-where">doomhealth</p>
+          <p className="tool-where">levitas</p>
           <h3>Ambient</h3>
           <p>Ambient scribe plus a clinical evidence engine — copilot, corpus, labels, linked evidence.</p>
         </article>
@@ -719,8 +719,8 @@ function Pricing() {
 
 const faqs = [
   {
-    q: "What is doomhealth?",
-    a: "doomhealth is the system around the visit: voice at the front desk, an ambient note, revenue cycle, and a patient app. The note the clinician signs includes the chart and the year the patient lived outside the room.",
+    q: "What is levitas?",
+    a: "levitas is the system around the visit: voice at the front desk, an ambient note, revenue cycle, and a patient app. The note the clinician signs includes the chart and the year the patient lived outside the room.",
   },
   {
     q: "How much does ambient cost?",
@@ -728,7 +728,7 @@ const faqs = [
   },
   {
     q: "Who signs the note?",
-    a: "The clinician does. doomhealth drafts into the practice’s template. The clinician verifies and approves each section, then signs. The product does not diagnose, prescribe, or replace that review.",
+    a: "The clinician does. levitas drafts into the practice’s template. The clinician verifies and approves each section, then signs. The product does not diagnose, prescribe, or replace that review.",
   },
   {
     q: "What does “the year” mean?",
@@ -748,7 +748,7 @@ const faqs = [
   },
   {
     q: "Which EHRs does it write to?",
-    a: "doomhealth reads and writes across 70+ electronic health records, including systems that never published a clean API. The practice stays on the record system it already runs.",
+    a: "levitas reads and writes across 70+ electronic health records, including systems that never published a clean API. The practice stays on the record system it already runs.",
   },
   {
     q: "What does the patient app do?",
@@ -756,7 +756,7 @@ const faqs = [
   },
   {
     q: "Does this bill remote patient monitoring for us?",
-    a: "Device data and review time can be documented in the note. Whether a practice can bill remote patient monitoring depends on the payer, the device, and the practice’s own billing. doomhealth does not guarantee reimbursement.",
+    a: "Device data and review time can be documented in the note. Whether a practice can bill remote patient monitoring depends on the payer, the device, and the practice’s own billing. levitas does not guarantee reimbursement.",
   },
   {
     q: "How is Ambient different from other AI scribes?",
@@ -776,7 +776,7 @@ const faqs = [
   },
   {
     q: "How do we start?",
-    a: "Request a pilot from the homepage, or write hello@doomhealth.com. A pilot is a small number of clinicians: voice at the front door, the ambient note, and the app patients use between visits.",
+    a: "Request a pilot from the homepage, or write hello@levitas.health. A pilot is a small number of clinicians: voice at the front door, the ambient note, and the app patients use between visits.",
   },
   {
     q: "Where is patient information kept?",
@@ -784,11 +784,11 @@ const faqs = [
   },
   {
     q: "Are you HIPAA compliant?",
-    a: "When doomhealth handles protected health information, it does so as a business associate. A covered-entity practice gets a business associate agreement before that work starts. Access is limited to the job, information is encrypted in transit and at rest, and use is limited to providing the service.",
+    a: "When levitas handles protected health information, it does so as a business associate. A covered-entity practice gets a business associate agreement before that work starts. Access is limited to the job, information is encrypted in transit and at rest, and use is limited to providing the service.",
   },
   {
     q: "What about SOC 2?",
-    a: "The security program follows the SOC 2 Trust Services Criteria for security, availability, and confidentiality. That covers who can get in, how changes are made, how vendors are reviewed, and how incidents are handled. A practice can ask hello@doomhealth.com for the current control summary.",
+    a: "The security program follows the SOC 2 Trust Services Criteria for security, availability, and confidentiality. That covers who can get in, how changes are made, how vendors are reviewed, and how incidents are handled. A practice can ask hello@levitas.health for the current control summary.",
   },
 ]
 
@@ -823,7 +823,7 @@ function Privacy() {
         <h1>Privacy policy</h1>
         <p className="doc-meta">Effective December 1, 2026</p>
         <p className="lead">
-          doomhealth builds software for practices and the patients they care for. This policy
+          levitas builds software for practices and the patients they care for. This policy
           says what we collect, why, and how to reach us.
         </p>
       </div>
@@ -831,7 +831,7 @@ function Privacy() {
       <section className="doc-block">
         <h2>Who we are</h2>
         <p>
-          doomhealth is based in Mountain View and San Francisco. Privacy questions go to{" "}
+          levitas is based in Mountain View and San Francisco. Privacy questions go to{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
       </section>
@@ -912,7 +912,7 @@ function Terms() {
         <h1>Terms of use</h1>
         <p className="doc-meta">Effective December 1, 2026</p>
         <p className="lead">
-          These terms cover use of the doomhealth website and products. The clinician still
+          These terms cover use of the levitas website and products. The clinician still
           reviews and signs the note.
         </p>
       </div>
@@ -920,7 +920,7 @@ function Terms() {
       <section className="doc-block">
         <h2>The service</h2>
         <p>
-          doomhealth provides software for the front office, documentation, revenue cycle, and
+          levitas provides software for the front office, documentation, revenue cycle, and
           the patient between visits. Ambient documentation drafts a note from the visit, the
           chart, and the patient record the practice has connected. It cites the source of a
           line that uses that record. It does not diagnose, prescribe, or decide care. A
@@ -956,16 +956,16 @@ function Terms() {
           Do not misuse the service: do not attempt to break it, probe it without permission,
           upload information you have no right to share, or use a draft note as if it had
           already been signed. Patient requests for medication or supplies are requests to the
-          practice, not orders filled by doomhealth.
+          practice, not orders filled by levitas.
         </p>
       </section>
 
       <section className="doc-block">
         <h2>Your content and ours</h2>
         <p>
-          The practice and its patients keep their clinical information. You give doomhealth
+          The practice and its patients keep their clinical information. You give levitas
           permission to host and process it so we can provide the service. The software, the
-          site, and the doomhealth name stay ours.
+          site, and the levitas name stay ours.
         </p>
       </section>
 
@@ -1009,7 +1009,7 @@ function Compliance() {
           <p className="kicker">HIPAA</p>
           <h2>A business associate, under agreement.</h2>
           <p>
-            doomhealth handles protected health information only for the practice it serves, and
+            levitas handles protected health information only for the practice it serves, and
             only to provide the service. A covered entity receives a business associate agreement
             before that work begins.
           </p>
@@ -1044,7 +1044,7 @@ function Compliance() {
         <p>
           Visit audio, chart context, device readings, and what a patient records in the app are
           in scope when a practice connects them. The privacy policy says what is collected. The
-          clinician still reviews and signs the note. doomhealth does not diagnose or prescribe.
+          clinician still reviews and signs the note. levitas does not diagnose or prescribe.
         </p>
       </section>
 

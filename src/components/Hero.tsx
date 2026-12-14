@@ -39,7 +39,7 @@ export function Hero() {
             <em> before you prescribe.</em>
           </h1>
           <p className="lead" data-reveal data-d="2">
-            doomhealth is the system for the front office, the note, the revenue
+            levitas is the system for the front office, the note, the revenue
             cycle, and the patient between visits.
           </p>
 

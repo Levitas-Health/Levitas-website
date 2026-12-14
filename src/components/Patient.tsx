@@ -20,7 +20,7 @@ export function Patient() {
           <div className="phone">
             <div className="phone-screen">
               <header className="phone-top">
-                <span>doomhealth</span>
+                <span>levitas</span>
                 <span>Thursday</span>
               </header>
               <p className="phone-ask">How did today feel?</p>
@@ -105,7 +105,7 @@ export function Patient() {
             diet, exercise, and calories.
           </p>
           <p className="dek">
-            doomhealth brings that record into the ambient note, so the clinician
+            levitas brings that record into the ambient note, so the clinician
             is looking at a life when they prescribe. Patients can see the
             same year — sleep, food, movement, vaccines, and how they felt —
             and use it to live a healthier one.

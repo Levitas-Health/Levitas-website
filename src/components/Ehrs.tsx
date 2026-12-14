@@ -44,7 +44,7 @@ export function Ehrs() {
           <h2 id="ehr-title">EHRs. The note goes back to the chart they already sign.</h2>
         </div>
         <p className="ehr-lead">
-          Practices stay on the record system they run. doomhealth reads and writes
+          Practices stay on the record system they run. levitas reads and writes
           across 70+ electronic health records, including legacy systems that
           never published a clean API.
         </p>

@@ -1,4 +1,4 @@
-# doomhealth design system
+# levitas design system
 
 One system for every page: homepage, /platform, /ambient, /compare,
 pricing, FAQ, and legal. Sections may change layout; tokens do not.
@@ -8,10 +8,10 @@ pricing, FAQ, and legal. Sections may change layout; tokens do not.
 Warm paper canvas, charcoal ink, one clay accent used sparingly
 (never more than ~10% of any screen).
 
-- surface: #faf8f3 · raised: #ffffff (frosted glass over surface)
-- ink: #1f2937 · ink-soft: #4d5565 · faint: #9aa1ad
-- line: rgba(31,41,55,.14) · line-strong: rgba(31,41,55,.26)
-- accent: #d97757 (hover #bf623f) · accent-ink: #ffffff
+- surface: #ffffff · raised: #ffffff (frosted glass over surface)
+- ink: #0f172a · ink-soft: #475569 · faint: #94a3b8
+- line: rgba(15, 23, 42,.14) · line-strong: rgba(15, 23, 42,.26)
+- accent: #0f766e (hover #115e59) · accent-ink: #ffffff
 
 ## 02 Typography
 

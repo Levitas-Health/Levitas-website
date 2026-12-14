@@ -25,7 +25,7 @@ export function Pilot() {
     ].join("\n")
 
     const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-      `doomhealth — ${role} — ${name}`,
+      `levitas — ${role} — ${name}`,
     )}&body=${encodeURIComponent(body)}`
 
     setOpened(true)

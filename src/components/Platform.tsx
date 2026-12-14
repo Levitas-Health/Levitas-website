@@ -39,7 +39,7 @@ export function Platform() {
           ))}
         </div>
 
-        <ol className="flow" aria-label="How a patient moves through doomhealth">
+        <ol className="flow" aria-label="How a patient moves through levitas">
           {flow.map((step, index) => (
             <li key={step} data-reveal data-d={index}>
               <span>0{index + 1}</span>

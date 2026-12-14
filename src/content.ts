@@ -1,7 +1,7 @@
-export const COMPANY = "doomhealth"
-export const SITE_URL = "https://www.doomhealth.com"
-export const AMBIENT_URL = "https://www.ambient.doomhealth.com/"
-export const CONTACT_EMAIL = "hello@doomhealth.com"
+export const COMPANY = "levitas"
+export const SITE_URL = "https://www.levitas.health"
+export const AMBIENT_URL = "https://ambient.levitas.health/"
+export const CONTACT_EMAIL = "hello@levitas.health"
 
 export const AMBIENT_PRICE = 99
 export const AMBIENT_YEAR = 999

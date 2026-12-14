@@ -51,7 +51,7 @@ export function Nav({ currentPath = "/" }: { currentPath?: string }) {
       <div className="wrap nav-bar">
         <a className="logo" href="/" onClick={close}>
           <Trace />
-          doomhealth
+          levitas
         </a>
         <nav
           id="site-menu"
