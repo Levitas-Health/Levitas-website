@@ -14,9 +14,8 @@ import {
 } from "./content"
 import { DayTimeline } from "./components/DayTimeline"
 import { Patient } from "./components/Patient"
-import { Pilot } from "./components/Pilot"
+import { PilotForm } from "./components/Pilot"
 import { EvidenceScene, EhrsScene, RevenueScene, VoiceScene } from "./components/Scenes"
-import { SetupSteps } from "./components/SetupSteps"
 import { YearRing } from "./components/YearRing"
 import type { DocPath } from "./routes"
 
@@ -419,21 +418,30 @@ function EvidencePage() {
 
       <section className="doc-block-wide" data-reveal>
         <h2>The corpus behind the answers</h2>
-        <p>Five public sources. No private corpus, no asserted guidance.</p>
-        <div className="source-logos">
+        <p>Six public sources, versioned and rights-checked before indexing. No private corpus, no asserted guidance.</p>
+        <div className="source-grid">
           {corpusSources.map((source) => (
             <a
+              className="source-tile"
               key={source.name}
               href={source.link}
               target="_blank"
               rel="noreferrer"
-              aria-label={source.name}
-              title={source.name}
+              aria-label={`${source.name} — ${source.blurb}`}
             >
-              <img src={source.logo} alt={source.name} loading="lazy" />
+              <span className="source-logo">
+                <img src={source.logo} alt={source.name} loading="lazy" />
+              </span>
+              <h3>{source.name}</h3>
+              <p>{source.blurb}</p>
+              <span className="card-link">Visit source →</span>
             </a>
           ))}
         </div>
+        <p className="source-note">
+          Individually reviewed public pages (for example, NIDDK patient pages) are credited
+          at the passage level wherever they are used.
+        </p>
       </section>
 
       <section className="doc-block-wide" data-reveal>
@@ -692,19 +700,63 @@ function EhrsPage() {
 }
 
 function PilotPage() {
+  const pilotSteps = [
+    {
+      title: "Tell us your templates and EHR",
+      body: "A short conversation about your specialties, visit types, note templates, and record system. No six-week implementation project.",
+    },
+    {
+      title: "Ambient is configured around you",
+      body: "Your templates, formatting, macros, and dot phrases are set up, and the EHR connection is tested before a clinician sees a draft.",
+    },
+    {
+      title: "First signed notes, evidence attached",
+      body: "Clinicians verify and approve section by section from day one — linked evidence on every line.",
+    },
+  ]
+
   return (
     <div className="wrap doc-wrap">
       <div className="page-hero">
         <p className="kicker">Pilots</p>
         <h1>Start small, <em>on real visits.</em></h1>
         <p className="lead">
-          A pilot is a small number of clinicians on real encounters: voice at the front
-          door, the ambient note with patient context, and the app patients keep between
-          visits. Setup is part of the pilot — not a separate invoice.
+          A small number of clinicians, real encounters: voice at the front door, the
+          ambient note, and the app patients keep between visits.
         </p>
       </div>
-      <SetupSteps />
-      <Pilot />
+
+      <div className="pilot-layout">
+        <div data-reveal>
+          <h2>How a pilot runs</h2>
+          <ol className="steps-list">
+            {pilotSteps.map((step) => (
+              <li key={step.title}>
+                <strong>{step.title}</strong>
+                <span>{step.body}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="pilot-note">
+            Setup is part of the pilot, not a separate invoice. Based in Mountain View
+            and San Francisco.
+          </p>
+        </div>
+
+        <div className="form-card" data-reveal data-d="1">
+          <h2>Request a pilot</h2>
+          <p className="form-card-lead">
+            Tell us who you are and what you want to see. Your email app opens a note to{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          </p>
+          <PilotForm />
+        </div>
+      </div>
+
+      <p className="trust-row pilot-trust" data-reveal>
+        HIPAA business associate agreement<span aria-hidden="true">·</span>SOC 2 program
+        <span aria-hidden="true">·</span>The clinician signs every note
+      </p>
     </div>
   )
 }
@@ -938,7 +990,7 @@ const faqs = [
   },
   {
     q: "What is the clinical evidence corpus?",
-    a: "Five public collections: DailyMed drug labels, NCI PDQ summaries, CDC MMWR and guidance, CDC infection-control guidance, and PubMed Central literature. Questions are matched to the right kind of evidence before they’re answered. The sources are linked on the ambient page.",
+    a: "Six public collections: openFDA drug-label partitions (CC0 terms), DailyMed exact-version label archives, NCI PDQ health-professional summaries, CDC MMWR Recommendations and Reports plus infection-control guidance, PubMed Central open-access full text, and Europe PMC — the daily PubMed mirror used for targeted acquisition. Individually reviewed public pages such as NIDDK are credited at passage level. Questions are matched to the right kind of evidence before they’re answered. The sources are linked on the evidence page.",
   },
   {
     q: "Can I ask the copilot about a drug label?",

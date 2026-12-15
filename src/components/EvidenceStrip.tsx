@@ -15,7 +15,7 @@ export function EvidenceStrip() {
           </p>
         </header>
 
-        <div className="source-logos source-logos--small" data-reveal aria-label="Clinical evidence sources">
+        <div className="source-logos" data-reveal aria-label="Clinical evidence sources">
           {corpusSources.map((source) => (
             <a
               key={source.name}

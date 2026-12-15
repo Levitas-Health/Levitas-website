@@ -25,7 +25,7 @@ export default function App() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     if (!window.matchMedia("(pointer: fine)").matches) return
     const elements = document.querySelectorAll<HTMLElement>(
-      ".feature-card, .evidence-panel, .brief-strip, .vendor-card, .timeline-card, .price-card, .phone-wrap, .intent-example, .source-logos a, .paper, .tool-row, .phase, .scene-card",
+      ".feature-card, .evidence-panel, .brief-strip, .vendor-card, .timeline-card, .price-card, .phone-wrap, .intent-example, .source-logos a, .source-tile, .paper, .tool-row, .phase, .scene-card",
     )
     const cleanups: (() => void)[] = []
     elements.forEach((el) => {

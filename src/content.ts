@@ -145,29 +145,40 @@ export const ambientFeatures = [
 
 export const corpusSources = [
   {
-    name: "DailyMed drug labels",
+    name: "openFDA",
+    link: "https://open.fda.gov/",
+    logo: "/sources/openfda.svg",
+    blurb: "Drug labels (SPL) in bulk under CC0 — human, application-linked labels with set ID and version.",
+  },
+  {
+    name: "DailyMed",
     link: "https://dailymed.nlm.nih.gov/dailymed/",
     logo: "/sources/dailymed.png",
+    blurb: "The exact labeled version behind every pinned label — archived and audited, linked at display.",
   },
   {
     name: "NCI PDQ summaries",
     link: "https://www.cancer.gov/publications/pdq",
     logo: "/sources/nci.svg",
+    blurb: "Health-professional oncology summaries — attributed excerpts from the official category indexes.",
   },
   {
-    name: "CDC MMWR and guidance",
+    name: "CDC",
     link: "https://www.cdc.gov/mmwr/",
     logo: "/sources/cdc.svg",
-  },
-  {
-    name: "CDC infection control",
-    link: "https://www.cdc.gov/infection-control/",
-    logo: "/sources/cdc.svg",
+    blurb: "MMWR Recommendations & Reports (2016–present) and infection-control guidance for healthcare settings.",
   },
   {
     name: "PubMed Central",
     link: "https://pmc.ncbi.nlm.nih.gov/",
     logo: "/sources/pmc.svg",
+    blurb: "Open-access full text under CC BY or CC0 — rights verified per article before indexing.",
+  },
+  {
+    name: "Europe PMC",
+    link: "https://europepmc.org/",
+    logo: "/sources/europepmc.svg",
+    blurb: "The daily PubMed mirror behind targeted peer-reviewed acquisition, with NIH full text.",
   },
 ]
 
