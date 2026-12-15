@@ -131,7 +131,7 @@ export function Note() {
               Vaccines current. Activity and calories reviewed with the patient
               and tied to the weeks sleep was short.
             </p>
-            <p className="cite">Patient app · Apple Health</p>
+            <p className="cite">Patient app · daily log</p>
           </section>
 
           <footer className="sign">

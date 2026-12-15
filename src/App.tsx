@@ -1,15 +1,11 @@
 import { useEffect } from "react"
-import { DayTimeline } from "./components/DayTimeline"
 import { EvidenceStrip } from "./components/EvidenceStrip"
 import { Ehrs } from "./components/Ehrs"
 import { Footer } from "./components/Footer"
 import { Hero } from "./components/Hero"
 import { Nav } from "./components/Nav"
 import { Note } from "./components/Note"
-import { Pilot } from "./components/Pilot"
 import { Platform } from "./components/Platform"
-import { SetupSteps } from "./components/SetupSteps"
-import { TrustBand } from "./components/TrustBand"
 import { DocPage } from "./pages"
 import { isDocPath } from "./routes"
 import { useReveal } from "./useReveal"
@@ -29,7 +25,7 @@ export default function App() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     if (!window.matchMedia("(pointer: fine)").matches) return
     const elements = document.querySelectorAll<HTMLElement>(
-      ".feature-card, .evidence-panel, .brief-strip, .vendor-card, .timeline-card, .price-card, .phone-wrap, .intent-example, .source-logos a",
+      ".feature-card, .evidence-panel, .brief-strip, .vendor-card, .timeline-card, .price-card, .phone-wrap, .intent-example, .source-logos a, .paper, .tool-row, .phase, .scene-card",
     )
     const cleanups: (() => void)[] = []
     elements.forEach((el) => {
@@ -84,14 +80,31 @@ export default function App() {
       ) : (
         <main id="top">
           <Hero />
-          <DayTimeline />
           <Platform />
           <Note />
           <EvidenceStrip />
           <Ehrs />
-          <SetupSteps />
-          <TrustBand />
-          <Pilot />
+          <section className="ambient-deep">
+            <div className="wrap">
+              <div className="cta-band" data-reveal>
+                <div>
+                  <h2>See it on your visits.</h2>
+                  <p>
+                    A small pilot: your templates, your EHR, real encounters — evidence attached.
+                    Setup is part of the pilot, not a separate invoice.
+                  </p>
+                </div>
+                <p className="hero-actions">
+                  <a className="btn" href="/pilot">
+                    Request a pilot
+                  </a>
+                  <a className="btn btn-ghost" href="/pricing">
+                    Pricing
+                  </a>
+                </p>
+              </div>
+            </div>
+          </section>
         </main>
       )}
       <Footer />

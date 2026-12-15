@@ -1,20 +1,5 @@
 import { corpusSources } from "../content"
 
-const proofs = [
-  {
-    title: "Linked evidence",
-    body: "Every line links to its chart entry, recording moment, or passage.",
-  },
-  {
-    title: "Pinned drug labels",
-    body: "Exact-version labels stay pinned across follow-ups; “can I use this for X?” uses the indications.",
-  },
-  {
-    title: "Verified guidance",
-    body: "Checked before it’s shown; withheld when unverified.",
-  },
-]
-
 export function EvidenceStrip() {
   return (
     <section id="evidence" className="ambient-deep" aria-labelledby="evidence-title">
@@ -45,21 +30,9 @@ export function EvidenceStrip() {
           ))}
         </div>
 
-        <div className="feature-grid">
-          {proofs.map((proof, index) => (
-            <article className="feature-card" key={proof.title} data-reveal data-d={index + 1}>
-              <h3>{proof.title}</h3>
-              <p>{proof.body}</p>
-            </article>
-          ))}
-        </div>
-
         <p className="hero-actions" data-reveal>
-          <a className="btn btn-ghost" href="/ambient">
+          <a className="btn btn-ghost" href="/evidence">
             How the evidence engine works
-          </a>
-          <a className="btn btn-ghost" href="/compare">
-            Compare scribes &amp; evidence tools
           </a>
         </p>
       </div>

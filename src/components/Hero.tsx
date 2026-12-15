@@ -66,7 +66,7 @@ export function Hero() {
           </div>
 
           <div className="hero-actions" data-reveal data-d="4">
-            <a className="btn" href="#pilot">
+            <a className="btn" href="/pilot">
               Request a pilot
             </a>
             <a className="btn btn-ghost" href="/ambient">
@@ -83,8 +83,11 @@ export function Hero() {
           </p>
         </div>
 
-        <div data-reveal data-d="3">
+        <div className="hero-scene" data-reveal data-d="3">
           <YearRing />
+          <span className="hero-chip hero-chip--a" aria-hidden="true">Chart · in view</span>
+          <span className="hero-chip hero-chip--b" aria-hidden="true">Every line cited</span>
+          <span className="hero-chip hero-chip--c" aria-hidden="true">Signed · written back</span>
         </div>
 
         <aside className="brief-strip" data-reveal aria-label="Example brief a clinician sees before the visit">

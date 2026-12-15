@@ -25,7 +25,7 @@ export function Platform() {
             <a
               className="feature-card platform-card"
               key={chapter.id}
-              href={chapter.id === "ambient" ? "/ambient" : `/platform#${chapter.id === "care" ? "patients" : chapter.id}`}
+              href={chapter.id === "ambient" ? "/ambient" : chapter.id === "care" ? "/patients" : chapter.id === "voice" ? "/voice" : "/revenue"}
               data-reveal
               data-d={index + 1}
             >

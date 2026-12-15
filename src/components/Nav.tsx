@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react"
 import { AMBIENT_URL } from "../content"
 
 const platformMenu = [
-  { href: "/platform#voice", label: "Voice agents", desc: "Front office, answered around the clock" },
-  { href: "/platform#revenue", label: "Revenue cycle", desc: "Coding context from the signed note" },
-  { href: "/platform#patients", label: "Patient app", desc: "The record between visits" },
+  { href: "/voice", label: "Voice agents", desc: "Front office, answered around the clock" },
+  { href: "/revenue", label: "Revenue cycle", desc: "Coding context from the signed note" },
+  { href: "/patients", label: "Patient app", desc: "The record between visits" },
   { href: "/platform", label: "The platform", desc: "Four rooms, one record" },
 ]
 
@@ -90,20 +90,20 @@ export function Nav({ currentPath = "/" }: { currentPath?: string }) {
               </a>
             </div>
           </div>
-          <a href="/platform#patients" onClick={close}>
+          <a href="/patients" onClick={close}>
             Patients
           </a>
-          <a href="/#ehrs" onClick={close}>
+          <a href="/ehrs" onClick={close}>
             EHRs
           </a>
           <a href="/pricing" onClick={close} aria-current={isCurrent("/pricing")}>
             Pricing
           </a>
-          <a className="btn btn-small" href="/#pilot" onClick={close}>
+          <a className="btn btn-small" href="/pilot" onClick={close}>
             Request a pilot
           </a>
         </nav>
-        <a className="nav-pilot" href="/#pilot" onClick={close}>
+        <a className="nav-pilot" href="/pilot" onClick={close}>
           Pilot
         </a>
         <button

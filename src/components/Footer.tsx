@@ -7,9 +7,10 @@ const columns = [
     heading: "Product",
     links: [
       { href: "/ambient", label: "Ambient in depth" },
+      { href: "/evidence", label: "Evidence engine" },
       { href: "/compare", label: "Compare scribes" },
       { href: "/platform", label: "Platform" },
-      { href: "/platform#patients", label: "Patient app" },
+      { href: "/patients", label: "Patient app" },
       { href: "/pricing", label: "Pricing" },
     ],
   },
@@ -18,8 +19,8 @@ const columns = [
     links: [
       { href: "/mission", label: "Mission" },
       { href: "/faq", label: "FAQ" },
-      { href: "/#pilot", label: "Request a pilot" },
-      { href: "/#ehrs", label: "EHR integrations" },
+      { href: "/pilot", label: "Request a pilot" },
+      { href: "/ehrs", label: "EHR integrations" },
       { href: AMBIENT_URL, label: "Open Ambient ↗" },
     ],
   },

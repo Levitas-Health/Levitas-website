@@ -7,30 +7,12 @@ export const AMBIENT_PRICE = 99
 export const AMBIENT_YEAR = 999
 
 export const nav = [
-  { href: "/#platform", label: "Platform" },
+  { href: "/platform", label: "Platform" },
   { href: "/ambient", label: "Ambient" },
   { href: "/compare", label: "Compare" },
-  { href: "/#patients", label: "Patients" },
-  { href: "/#ehrs", label: "EHRs" },
+  { href: "/patients", label: "Patients" },
+  { href: "/ehrs", label: "EHRs" },
   { href: "/pricing", label: "Pricing" },
-]
-
-export const companyLinks = [
-  { href: "/ambient", label: "Ambient solution" },
-  { href: "/compare", label: "Compare scribes" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/privacy", label: "Privacy" },
-  { href: "/compliance", label: "Compliance" },
-  { href: "/terms", label: "Terms" },
-]
-
-export const signals = [
-  { label: "Medications and conditions", source: "Chart" },
-  { label: "Labs and vitals", source: "Chart" },
-  { label: "Mood, anxiety, the shape of the week", source: "Patient log" },
-  { label: "Diet, exercise, calories", source: "Daily record" },
-  { label: "Vaccines and medications taken", source: "Chart and app" },
 ]
 
 export const chapters = [

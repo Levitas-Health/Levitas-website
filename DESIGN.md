@@ -5,18 +5,19 @@ pricing, FAQ, and legal. Sections may change layout; tokens do not.
 
 ## 01 Color
 
-Warm paper canvas, charcoal ink, one clay accent used sparingly
-(never more than ~10% of any screen).
+Mint paper canvas, teal-tinted ink, one teal accent used sparingly
+(never more than ~10% of any screen). One deep-teal panel per long page.
 
-- surface: #ffffff · raised: #ffffff (frosted glass over surface)
-- ink: #0f172a · ink-soft: #475569 · faint: #94a3b8
-- line: rgba(15, 23, 42,.14) · line-strong: rgba(15, 23, 42,.26)
-- accent: #0f766e (hover #115e59) · accent-ink: #ffffff
+- bg: #f2f7f5 · surface: #ffffff · raised: #e9f2ef
+- ink: #0b2422 · muted: #3f5f5a · faint: #7d9b96
+- line: rgba(6,61,55,.14) · line-strong: rgba(6,61,55,.3)
+- accent: #0f766e (hover #115e59, bright #14b8a6 for fills/glows only)
+- deep ground: #042f2e (intent panel, pilot, footer)
 
 ## 02 Typography
 
-- Display: Atkinson Hyperlegible Next, 600, tracking -0.02em
-- Serif italic accents only inside display headlines (Newsreader italic)
+- Display: Atkinson Hyperlegible Next, 600, tracking -0.028em
+- Serif italic accents only inside display headlines (Newsreader italic, teal)
 - Mono labels: IBM Plex Mono, uppercase, 0.2em tracking, 0.72rem (kickers)
 - Scale: h1 clamp(2.6rem, 5vw, 4.25rem) · hero h1 up to 5rem ·
   h2 clamp(1.7rem, 3vw, 2.4rem) · h3 1.2rem · body 1.06rem/1.55 ·

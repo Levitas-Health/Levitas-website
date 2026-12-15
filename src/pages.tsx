@@ -5,7 +5,6 @@ import {
   AMBIENT_YEAR,
   COMPANY,
   CONTACT_EMAIL,
-  ambientFeatures,
   ambientTools,
   compareRows,
   compareVendors,
@@ -13,16 +12,26 @@ import {
   corpusSources,
   type CompareLevel,
 } from "./content"
+import { DayTimeline } from "./components/DayTimeline"
 import { Patient } from "./components/Patient"
+import { Pilot } from "./components/Pilot"
+import { EvidenceScene, EhrsScene, RevenueScene, VoiceScene } from "./components/Scenes"
+import { SetupSteps } from "./components/SetupSteps"
 import { YearRing } from "./components/YearRing"
 import type { DocPath } from "./routes"
 
 const titles: Record<DocPath, string> = {
   "/mission": "Mission",
   "/platform": "Platform",
+  "/voice": "Voice agents",
   "/ambient": "Ambient solution",
+  "/evidence": "Evidence engine",
+  "/revenue": "Revenue cycle",
+  "/patients": "Patient app",
+  "/ehrs": "EHR integrations",
   "/compare": "Compare scribes",
   "/pricing": "Pricing",
+  "/pilot": "Start a pilot",
   "/faq": "FAQ",
   "/privacy": "Privacy policy",
   "/terms": "Terms",
@@ -46,7 +55,13 @@ export function DocPage({ path }: { path: DocPath }) {
     <main id="top" className={`doc doc-${path.slice(1)}`}>
       {path === "/mission" && <MissionPage />}
       {path === "/platform" && <PlatformPage />}
+      {path === "/voice" && <VoicePage />}
       {path === "/ambient" && <AmbientPage />}
+      {path === "/evidence" && <EvidencePage />}
+      {path === "/revenue" && <RevenuePage />}
+      {path === "/patients" && <PatientsPage />}
+      {path === "/ehrs" && <EhrsPage />}
+      {path === "/pilot" && <PilotPage />}
       {path === "/compare" && <ComparePage />}
       {path === "/pricing" && <Pricing />}
       {path === "/faq" && <Faq />}
@@ -88,59 +103,7 @@ function MissionPage() {
         <YearRing />
       </div>
 
-      <section className="doc-block-wide" data-reveal>
-        <h2>The year is already being recorded</h2>
-        <p>
-          On wrists, in homes, and in patients’ own words. Medicine rarely sees it. Closing
-          that gap is the mission.
-        </p>
-        <div className="feature-grid">
-          <article className="feature-card">
-            <p className="tool-where">On the wrist</p>
-            <h3>Wearables</h3>
-            <p>Activity, sleep, and heart rate — how the weeks actually went, not how they were remembered.</p>
-          </article>
-          <article className="feature-card">
-            <p className="tool-where">At home</p>
-            <h3>Home devices</h3>
-            <p>Blood pressure and glucose readings at home — trends between visits, not single office numbers.</p>
-          </article>
-          <article className="feature-card">
-            <p className="tool-where">In their words</p>
-            <h3>The patient’s log</h3>
-            <p>Mood, diet, symptoms, and questions — the context no device captures, in the patient’s own record.</p>
-          </article>
-        </div>
-      </section>
-
-      <section className="doc-block-wide" data-reveal>
-        <h2>What changes when the year is visible</h2>
-        <div className="engine-list">
-          <article className="engine-row">
-            <p className="engine-index">01</p>
-            <div>
-              <h3>Safer prescribing</h3>
-              <p>Adherence, tolerance, and day-to-day effects are visible before a dose changes — not discovered at the next visit.</p>
-            </div>
-          </article>
-          <article className="engine-row">
-            <p className="engine-index">02</p>
-            <div>
-              <h3>Earlier intervention</h3>
-              <p>Drift caught in weeks, not quarters — a rising trend acted on while it is still small.</p>
-            </div>
-          </article>
-          <article className="engine-row">
-            <p className="engine-index">03</p>
-            <div>
-              <h3>Visits that start informed</h3>
-              <p>No blank chart, no re-asking what the record already knows. The clinician starts where the patient is.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section className="doc-block-wide" data-reveal>
+      <section className="doc-block" data-reveal>
         <h2>What we believe</h2>
         <ul>
           <li><strong>The patient owns their record.</strong> Their year is theirs to share — and to keep.</li>
@@ -160,7 +123,7 @@ function MissionPage() {
           <p>Pilot Ambient with a small group of clinicians — and help shape what “the full year” means in practice.</p>
         </div>
         <p className="hero-actions">
-          <a className="btn" href="/#pilot">
+          <a className="btn" href="/pilot">
             Request a pilot
           </a>
           <a className="btn btn-ghost" href="/platform">
@@ -172,8 +135,14 @@ function MissionPage() {
   )
 }
 
+
 function PlatformPage() {
-  const deepChapters = chapters.filter((chapter) => chapter.id === "voice" || chapter.id === "revenue")
+  const roomLinks: Record<string, string> = {
+    voice: "/voice",
+    ambient: "/ambient",
+    revenue: "/revenue",
+    care: "/patients",
+  }
 
   return (
     <div className="wrap doc-wrap">
@@ -189,43 +158,49 @@ function PlatformPage() {
           <a className="btn" href="/ambient">
             Ambient in depth
           </a>
-          <a className="btn btn-ghost" href="/#pilot">
+          <a className="btn btn-ghost" href="/pilot">
             Request a pilot
           </a>
         </p>
       </div>
 
-      {deepChapters.map((chapter) => (
-        <section className="doc-block-wide" id={chapter.id} key={chapter.id} data-reveal>
-          <p className="kicker">
-            {chapter.n} · {chapter.kicker}
-          </p>
-          <h2>{chapter.title}</h2>
-          <p>{chapter.body}</p>
-          <ul>
-            {chapter.points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <section className="doc-block-wide" data-reveal>
+        <div className="teaser-grid">
+          {chapters.map((chapter, index) => (
+            <a
+              className="feature-card platform-card"
+              key={chapter.id}
+              href={roomLinks[chapter.id]}
+              data-reveal
+              data-d={index + 1}
+            >
+              <p className="tool-where">
+                {chapter.n} · {chapter.kicker}
+              </p>
+              <h3>{chapter.title}</h3>
+              <p>{chapter.body}</p>
+              <span className="card-link">Explore →</span>
+            </a>
+          ))}
+        </div>
+      </section>
 
-      <Patient />
+      <DayTimeline />
 
       <div className="cta-band" data-reveal>
         <div>
-          <h2>Ambient scribe and copilot</h2>
+          <h2>Start with one room</h2>
           <p>
-            The documented room, in depth: linked evidence, the clinical evidence
-            copilot, pinned drug labels, and verified decision support.
+            Most practices begin with Ambient. Voice, revenue cycle, and the patient app
+            join on the same record when the practice is ready.
           </p>
         </div>
         <p className="hero-actions">
-          <a className="btn" href="/ambient">
-            Explore Ambient
+          <a className="btn" href="/pilot">
+            Request a pilot
           </a>
-          <a className="btn btn-ghost" href="/compare">
-            Compare scribes
+          <a className="btn btn-ghost" href="/pricing">
+            Pricing
           </a>
         </p>
       </div>
@@ -233,7 +208,10 @@ function PlatformPage() {
   )
 }
 
+
 function AmbientPage() {
+  const showcaseTools = [ambientTools[0], ambientTools[1], ambientTools[2], ambientTools[5]]
+
   return (
     <div className="wrap doc-wrap">
       <div
@@ -255,16 +233,15 @@ function AmbientPage() {
           <h1>Ambient, with the evidence attached.</h1>
           <p className="lead">
             A scribe that drafts the note — plus an evidence engine behind the clinician.
-            Linked lines, cited answers, verified guidance. Ambient saves clinicians 2–3 hours
-            a day otherwise spent on documentation: less administrative burden, and less of the
-            record held in memory between visits.
+            Ambient saves clinicians 2–3 hours a day otherwise spent on documentation:
+            less administrative burden, and less of the record held in memory between visits.
           </p>
           <p className="hero-actions">
             <a className="btn" href={AMBIENT_URL}>
               Open the ambient solution
             </a>
-            <a className="btn btn-ghost" href="/compare">
-              Compare with other scribes
+            <a className="btn btn-ghost" href="/evidence">
+              The evidence engine
             </a>
           </p>
         </div>
@@ -312,39 +289,6 @@ function AmbientPage() {
       </div>
 
       <section className="doc-block-wide" data-reveal>
-        <h2>Less burden. More clinician.</h2>
-        <div className="phase-rail">
-          <div className="phase">
-            <p className="phase-when">Time back</p>
-            <h3>2–3 hours a day, returned</h3>
-            <p>
-              Ambient drafts every note from the visit itself, so documentation stops trailing
-              into the evening. Clinicians save 2–3 hours a day that used to go to notes — time
-              back for patients, and for the work only a clinician can do.
-            </p>
-          </div>
-          <div className="phase">
-            <p className="phase-when">Less admin</p>
-            <h3>Documentation handles itself</h3>
-            <p>
-              Your template, macros, dot phrases, and formatting rules are set up once. Every
-              draft follows them, section by section, and writes back to your EHR — no retyping,
-              no blank page, no administrative drag between visits.
-            </p>
-          </div>
-          <div className="phase">
-            <p className="phase-when">Less in your head</p>
-            <h3>The record, carried for you</h3>
-            <p>
-              The chart and the patient’s year are assembled before the visit, and every line
-              links to its source. Clinicians stop holding the record in memory — the evidence
-              is on the page, cited, when the decision comes.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="doc-block-wide" data-reveal>
         <h2>Before, during, after</h2>
         <div className="phase-rail">
           <div className="phase">
@@ -371,6 +315,72 @@ function AmbientPage() {
           </div>
         </div>
       </section>
+
+      <section className="doc-block-wide" data-reveal>
+        <h2>Writes the way your practice writes</h2>
+        <p>
+          Templates, macros, and dot phrases are set up once in the pilot. Every draft
+          follows them — no blank page, no retyping.
+        </p>
+        <div className="tools-list">
+          {showcaseTools.map((tool) => (
+            <article className="tool-row" key={tool.name}>
+              <p className="tool-where">{tool.where}</p>
+              <h3>{tool.name}</h3>
+              <p>{tool.body}</p>
+            </article>
+          ))}
+        </div>
+        <p>
+          <a href="/faq">Documentation tools, explained in the FAQ →</a>
+        </p>
+      </section>
+
+      <div className="cta-band" data-reveal>
+        <div>
+          <h2>Ambient, priced plainly</h2>
+          <p>
+            ${AMBIENT_PRICE}/clinician/month or ${AMBIENT_YEAR}/year — scribe, evidence
+            copilot, linked evidence, unlimited templates, writeback. No per-note fee.
+          </p>
+        </div>
+        <p className="hero-actions">
+          <a className="btn" href="/pilot">
+            Request a pilot
+          </a>
+          <a className="btn btn-ghost" href="/pricing">
+            Pricing
+          </a>
+        </p>
+      </div>
+    </div>
+  )
+}
+
+function EvidencePage() {
+  return (
+    <div className="wrap doc-wrap">
+      <div className="page-hero page-hero--split">
+        <div>
+          <p className="kicker">Clinical evidence engine</p>
+          <h1>Answers with <em>sources shown.</em></h1>
+          <p className="lead">
+            The copilot behind Ambient answers from public medical sources — labels,
+            guidelines, and literature — cited at the point of use, or honestly withheld.
+          </p>
+          <p className="hero-actions">
+            <a className="btn" href={AMBIENT_URL}>
+              Open the ambient solution
+            </a>
+            <a className="btn btn-ghost" href="/compare">
+              Compare scribes
+            </a>
+          </p>
+        </div>
+        <div data-reveal data-d="1">
+          <EvidenceScene />
+        </div>
+      </div>
 
       <section className="intent-panel" data-reveal aria-labelledby="intent-title">
         <div className="intent-copy">
@@ -409,7 +419,7 @@ function AmbientPage() {
 
       <section className="doc-block-wide" data-reveal>
         <h2>The corpus behind the answers</h2>
-        <p>Five public sources.</p>
+        <p>Five public sources. No private corpus, no asserted guidance.</p>
         <div className="source-logos">
           {corpusSources.map((source) => (
             <a
@@ -452,48 +462,135 @@ function AmbientPage() {
         </ol>
       </section>
 
-      <section className="doc-block-wide" data-reveal>
-        <h2>The engine, piece by piece</h2>
-        <div className="engine-list">
-          {ambientFeatures.map((feature, index) => (
-            <article className="engine-row" key={feature.title}>
-              <p className="engine-index">{String(index + 1).padStart(2, "0")}</p>
-              <div>
-                <h3>{feature.title}</h3>
-                <p>{feature.body}</p>
-              </div>
-            </article>
-          ))}
+      <div className="cta-band" data-reveal>
+        <div>
+          <h2>Try it on a real question</h2>
+          <p>Run Ambient on a handful of encounters — evidence attached to every line.</p>
         </div>
-      </section>
-
-      <section className="doc-block-wide" id="tools" data-reveal>
-        <h2>Dot phrases, macros, templates</h2>
-        <p>
-          How a practice makes Ambient write the way it already writes — without repeating
-          itself all day.
+        <p className="hero-actions">
+          <a className="btn" href="/pilot">
+            Request a pilot
+          </a>
+          <a className="btn btn-ghost" href="/ambient">
+            Ambient in depth
+          </a>
         </p>
-        <div className="tools-list">
-          {ambientTools.map((tool) => (
-            <article className="tool-row" key={tool.name}>
-              <p className="tool-where">{tool.where}</p>
-              <h3>{tool.name}</h3>
-              <p>{tool.body}</p>
-            </article>
-          ))}
+      </div>
+    </div>
+  )
+}
+
+function VoicePage() {
+  return (
+    <div className="wrap doc-wrap">
+      <div className="page-hero page-hero--split">
+        <div>
+          <p className="kicker">Front office</p>
+          <h1>The practice line, <em>answered.</em></h1>
+          <p className="lead">
+            Voice agents pick up scheduling, refills, and routing — around the clock —
+            and write it into the chart.
+          </p>
+          <p className="hero-actions">
+            <a className="btn" href="/pilot">
+              Request a pilot
+            </a>
+            <a className="btn btn-ghost" href="/platform">
+              The platform
+            </a>
+          </p>
+        </div>
+        <div data-reveal data-d="1">
+          <VoiceScene />
+        </div>
+      </div>
+
+      <section className="doc-block-wide" data-reveal>
+        <div className="feature-grid">
+          <article className="feature-card">
+            <h3>Books and reschedules</h3>
+            <p>Scheduling, reminders, and follow-up calls handled without putting patients on hold.</p>
+          </article>
+          <article className="feature-card">
+            <h3>Refills and routing</h3>
+            <p>Medication refill requests and after-hours coverage routed to the right inbox.</p>
+          </article>
+          <article className="feature-card">
+            <h3>Written to the record</h3>
+            <p>Every call lands in the chart, on the same record the clinician signs.</p>
+          </article>
         </div>
       </section>
 
       <div className="cta-band" data-reveal>
         <div>
-          <h2>Ambient, priced plainly</h2>
-          <p>
-            ${AMBIENT_PRICE}/clinician/month or ${AMBIENT_YEAR}/year — scribe, evidence
-            copilot, linked evidence, unlimited templates, writeback. No per-note fee.
-          </p>
+          <h2>Hear it on your own line</h2>
+          <p>A pilot covers voice at the front door alongside the ambient note.</p>
         </div>
         <p className="hero-actions">
-          <a className="btn" href="/#pilot">
+          <a className="btn" href="/pilot">
+            Request a pilot
+          </a>
+        </p>
+      </div>
+    </div>
+  )
+}
+
+function RevenuePage() {
+  return (
+    <div className="wrap doc-wrap">
+      <div className="page-hero page-hero--split">
+        <div>
+          <p className="kicker">Back office</p>
+          <h1>Getting paid starts <em>at the signed note.</em></h1>
+          <p className="lead">
+            Coding context is carried through from the same encounter the clinician just
+            signed — no second entry, no gap between visit and claim.
+          </p>
+          <p className="hero-actions">
+            <a className="btn" href="/pilot">
+              Request a pilot
+            </a>
+            <a className="btn btn-ghost" href="/platform">
+              The platform
+            </a>
+          </p>
+        </div>
+        <div data-reveal data-d="1">
+          <RevenueScene />
+        </div>
+      </div>
+
+      <section className="doc-block-wide" data-reveal>
+        <div className="feature-grid">
+          <article className="feature-card">
+            <h3>Charge capture from the visit</h3>
+            <p>Charges drafted from the encounter itself, not reconstructed after the fact.</p>
+          </article>
+          <article className="feature-card">
+            <h3>Coding context tied to the note</h3>
+            <p>Every code traces back to the signed note and the evidence behind it.</p>
+          </article>
+          <article className="feature-card">
+            <h3>Claim follow-through</h3>
+            <p>Claims tracked from submission to payment, with device review documented for RPM where applicable.</p>
+          </article>
+        </div>
+        <p>
+          Whether a practice can bill remote patient monitoring depends on the payer, the
+          device, and the practice’s own billing — levitas documents the review, it does
+          not guarantee reimbursement.
+        </p>
+      </section>
+
+      <div className="cta-band" data-reveal>
+        <div>
+          <h2>One record, visit to payment</h2>
+          <p>Revenue cycle joins the pilot on the same record as the note.</p>
+        </div>
+        <p className="hero-actions">
+          <a className="btn" href="/pilot">
             Request a pilot
           </a>
           <a className="btn btn-ghost" href="/pricing">
@@ -504,6 +601,114 @@ function AmbientPage() {
     </div>
   )
 }
+
+function PatientsPage() {
+  return (
+    <div className="wrap doc-wrap">
+      <div className="page-hero">
+        <p className="kicker">Patient app</p>
+        <h1>The record <em>between visits.</em></h1>
+        <p className="lead">
+          Patients keep the year in one place — and the practice sees it at the visit,
+          cited in the note.
+        </p>
+      </div>
+      <Patient />
+    </div>
+  )
+}
+
+function EhrsPage() {
+  const allSystems = [
+    "athena", "eCW", "AdvancedMD", "Kareo", "Kipu", "Elation", "Epic",
+    "MEDITECH Expanse", "ModMed", "Cerner", "TherapyNotes", "WebPT",
+    "Practice Fusion", "DrChrono", "Prognosis", "Phoenix", "Onco", "iKnowMed",
+  ]
+  const moves = [
+    { n: "Read", text: "Medications, conditions, labs, and prior notes, plus the year from the patient app." },
+    { n: "Listen", text: "The visit itself, with the chart and the year already in view." },
+    { n: "Write", text: "The note, back into the chart for the clinician to review and sign. Voice and revenue use the same connection." },
+  ]
+
+  return (
+    <div className="wrap doc-wrap">
+      <div className="page-hero page-hero--split">
+        <div>
+          <p className="kicker">Integrations</p>
+          <h1>Stays on the EHR <em>you already run.</em></h1>
+          <p className="lead">
+            levitas reads and writes across 70+ electronic health records — including
+            legacy systems that never published a clean API. No rip-and-replace.
+          </p>
+          <p className="hero-actions">
+            <a className="btn" href="/pilot">
+              Check your EHR in a pilot
+            </a>
+            <a className="btn btn-ghost" href="/ambient">
+              Ambient in depth
+            </a>
+          </p>
+        </div>
+        <div data-reveal data-d="1">
+          <EhrsScene />
+        </div>
+      </div>
+
+      <section className="doc-block-wide" data-reveal>
+        <ol className="moves">
+          {moves.map((move) => (
+            <li key={move.n}>
+              <strong>{move.n}</strong>
+              <p>{move.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="doc-block-wide" data-reveal>
+        <h2>In the integration set</h2>
+        <p>Named systems patients ask about first — 70+ in total.</p>
+        <div className="ehr-tiles ehr-tiles--all">
+          {allSystems.map((name) => (
+            <span key={name}>{name}</span>
+          ))}
+          <span className="ehr-tiles-more">+ 52 more</span>
+        </div>
+      </section>
+
+      <div className="cta-band" data-reveal>
+        <div>
+          <h2>Tested before a clinician sees a draft</h2>
+          <p>The EHR connection is verified during pilot setup, on your templates.</p>
+        </div>
+        <p className="hero-actions">
+          <a className="btn" href="/pilot">
+            Request a pilot
+          </a>
+        </p>
+      </div>
+    </div>
+  )
+}
+
+function PilotPage() {
+  return (
+    <div className="wrap doc-wrap">
+      <div className="page-hero">
+        <p className="kicker">Pilots</p>
+        <h1>Start small, <em>on real visits.</em></h1>
+        <p className="lead">
+          A pilot is a small number of clinicians on real encounters: voice at the front
+          door, the ambient note with patient context, and the app patients keep between
+          visits. Setup is part of the pilot — not a separate invoice.
+        </p>
+      </div>
+      <SetupSteps />
+      <Pilot />
+    </div>
+  )
+}
+
 
 function ComparePage() {
   return (
@@ -576,37 +781,6 @@ function ComparePage() {
       </section>
 
       <section className="doc-block-wide" data-reveal>
-        <h2>Where Ambient is built differently</h2>
-        <div className="feature-grid">
-          <article className="feature-card">
-            <h3>Evidence for the assistant</h3>
-            <p>
-              Answers grounded in public medical sources, with their origins shown.
-            </p>
-          </article>
-          <article className="feature-card">
-            <h3>Labels you can pin</h3>
-            <p>
-              Exact-version labels pinned to the chat; follow-ups stay on the chosen label.
-            </p>
-          </article>
-          <article className="feature-card">
-            <h3>Linked evidence on the note</h3>
-            <p>
-              Lines carry their source into the draft; fidelity checks show contradictions
-              and omissions.
-            </p>
-          </article>
-          <article className="feature-card">
-            <h3>Verified decision support</h3>
-            <p>
-              Checked options with prerequisites stated — nothing unverified reaches you.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section className="doc-block-wide" data-reveal>
         <h2>How to evaluate any scribe</h2>
         <ol className="eval-list">
           <li>Pick five real visits. Is every line that uses the record linked to its source?</li>
@@ -624,7 +798,7 @@ function ComparePage() {
           <p>Run Ambient on a handful of real encounters — evidence attached.</p>
         </div>
         <p className="hero-actions">
-          <a className="btn" href="/#pilot">
+          <a className="btn" href="/pilot">
             Request a pilot
           </a>
           <a className="btn btn-ghost" href={`mailto:${CONTACT_EMAIL}`}>
@@ -669,7 +843,7 @@ function Pricing() {
             <a className="btn" href={AMBIENT_URL}>
               Open the ambient solution
             </a>
-            <a className="btn btn-ghost" href="/#pilot">
+            <a className="btn btn-ghost" href="/pilot">
               Request a pilot
             </a>
           </div>
@@ -697,7 +871,7 @@ function Pricing() {
             <a className="btn" href={AMBIENT_URL}>
               Open the ambient solution
             </a>
-            <a className="btn btn-ghost" href="/#pilot">
+            <a className="btn btn-ghost" href="/pilot">
               Request a pilot
             </a>
           </div>
@@ -793,6 +967,13 @@ const faqs = [
 ]
 
 function Faq() {
+  const groups: { title: string; items: number[] }[] = [
+    { title: "Product and pricing", items: [0, 1, 2, 3] },
+    { title: "Ambient, templates and evidence", items: [4, 5, 6, 10, 11, 12, 13] },
+    { title: "EHRs, patients and billing", items: [7, 8, 9] },
+    { title: "Starting, privacy and security", items: [14, 15, 16, 17] },
+  ]
+
   return (
     <div className="wrap doc-wrap">
       <div className="page-hero">
@@ -803,17 +984,23 @@ function Faq() {
           per clinician per year. The rest of these are the questions practices ask first.
         </p>
       </div>
-      <div className="faq-list">
-        {faqs.map((item) => (
-          <details key={item.q}>
-            <summary>{item.q}</summary>
-            <p>{item.a}</p>
-          </details>
-        ))}
-      </div>
+      {groups.map((group) => (
+        <section key={group.title} className="faq-group" data-reveal>
+          <h2 className="faq-group-title">{group.title}</h2>
+          <div className="faq-list">
+            {group.items.map((index) => (
+              <details key={faqs[index].q}>
+                <summary>{faqs[index].q}</summary>
+                <p>{faqs[index].a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   )
 }
+
 
 function Privacy() {
   return (
