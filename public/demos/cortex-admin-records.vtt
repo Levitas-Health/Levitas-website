@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Open workspace search and locate a chart by medical record number.
+
+00:00:07.000 --> 00:00:10.000
+Open the demographics and structured fields on the record.
+
+00:00:10.000 --> 00:00:15.000
+Open a specific version of the record and review its metadata.
+
+00:00:15.000 --> 00:00:22.630
+Return to the record and view its structured JSON.

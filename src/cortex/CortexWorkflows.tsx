@@ -1,3 +1,5 @@
+import { WorkflowVideos } from "../components/WorkflowVideos"
+import { adminVideos, providerVideos } from "../workflow-videos"
 import { CORTEX_ADMIN_URL, CORTEX_DEMO_URL, CORTEX_MARK_URL, CORTEX_PATH, CORTEX_PORTAL_PATH, CORTEX_PROVIDER_URL } from "./content"
 import "./cortex-workflows.css"
 
@@ -95,6 +97,7 @@ export function CortexWorkflows() {
           </p>
           <div className="hero-actions">
             <a className="btn" href={CORTEX_PROVIDER_URL}>Open Cortex Provider <span aria-hidden="true">↗</span></a>
+            <a className="btn btn-ghost" href="#provider-videos">Watch walkthroughs</a>
             <a className="btn btn-ghost" href={CORTEX_DEMO_URL}>Request a Cortex demo</a>
           </div>
         </div>
@@ -111,11 +114,14 @@ export function CortexWorkflows() {
       </header>
 
       <nav className="cortex-workflow-jumps" aria-label="Clinical workflow sections">
+        <a href="#provider-videos">Provider videos<span aria-hidden="true">↓</span></a>
         {phases.map(({ id, label }) => (
           <a key={id} href={`#${id}`}>{label}<span aria-hidden="true">↓</span></a>
         ))}
-        <a href="#practice">Practice tools<span aria-hidden="true">↓</span></a>
+        <a href="#admin-videos">Admin videos<span aria-hidden="true">↓</span></a>
       </nav>
+
+      <WorkflowVideos id="provider-videos" title="Cortex Provider walkthroughs" videos={providerVideos} />
 
       <div className="cortex-workflow-phases">
         {phases.map(({ id, label, heading, description, points }) => (
@@ -152,6 +158,8 @@ export function CortexWorkflows() {
           ))}
         </dl>
       </section>
+
+      <WorkflowVideos id="admin-videos" title="Cortex Admin walkthroughs" videos={adminVideos} />
 
       <div className="cortex-workflow-related">
         <section aria-labelledby="ai-details">

@@ -1,0 +1,122 @@
+.workflow-videos {
+  margin-block: clamp(3rem, 6vw, 5rem);
+  scroll-margin-top: 7rem;
+}
+
+.workflow-videos-heading {
+  margin-block-end: 1.25rem;
+}
+
+.workflow-videos-heading h2,
+.workflow-video-caption h3 {
+  margin: 0;
+}
+
+.workflow-videos-heading p,
+.workflow-video-caption p {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+.workflow-videos-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(16rem, 1fr);
+  gap: 1px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.workflow-video-main,
+.workflow-video-guide {
+  min-width: 0;
+  background: var(--surface);
+}
+
+.workflow-video-main video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  background: var(--deep);
+  object-fit: contain;
+  scroll-margin-top: 5rem;
+}
+
+.workflow-video-caption {
+  padding: 1.1rem 1.3rem 1.25rem;
+}
+
+.workflow-video-guide {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.workflow-video-playlist,
+.workflow-video-chapters {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0.65rem;
+}
+
+.workflow-video-playlist {
+  border-bottom: 1px solid var(--border);
+}
+
+.workflow-video-chapters {
+  list-style: none;
+}
+
+.workflow-video-playlist button,
+.workflow-video-chapters button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.65rem;
+  color: var(--fg);
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-sm);
+  padding: 0.65rem 0.7rem;
+  font: inherit;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.workflow-video-playlist button {
+  font-weight: 650;
+}
+
+.workflow-video-chapters button {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.workflow-video-playlist button[aria-pressed="true"],
+.workflow-video-playlist button:hover,
+.workflow-video-chapters button:hover {
+  background: var(--surface-2);
+}
+
+.workflow-video-time {
+  color: var(--accent-hover);
+  font: 500 0.78rem var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.workflow-video-detail {
+  display: block;
+  margin-block-start: 0.16rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 760px) {
+  .workflow-videos-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

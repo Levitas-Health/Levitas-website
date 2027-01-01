@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Create a sample policy that permits read-only access to appointment and schedule resources.
+
+00:00:07.000 --> 00:00:12.000
+Open the list of registered clients for this project.
+
+00:00:12.000 --> 00:00:20.000
+Use the batch utility to create a demo department and verify that the transaction succeeded.

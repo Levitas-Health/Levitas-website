@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Attach a demonstration file to the chart, describe it, and review the saved document.
+
+00:00:08.600 --> 00:00:14.200
+Request a FHIR export from the chart. Cortex also offers summary and C-CDA formats.
+
+00:00:14.200 --> 00:00:21.200
+The encounter holds billing details and an eligibility workflow. This visit uses a synthetic practice without a connected payer.

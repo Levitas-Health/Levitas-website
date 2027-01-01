@@ -1,4 +1,6 @@
+import { WorkflowVideos } from "../components/WorkflowVideos"
 import { CONTACT_EMAIL } from "../content"
+import { portalVideos } from "../workflow-videos"
 import { CORTEX_MARK_URL, CORTEX_PATH, CORTEX_PATIENT_URL, CORTEX_WORKFLOWS_PATH } from "./content"
 import "./cortex-patient-portal.css"
 
@@ -50,6 +52,9 @@ export function CortexPatientPortal() {
             <a className="btn" href={CORTEX_PATIENT_URL}>
               Open patient portal <span aria-hidden="true">↗</span>
             </a>
+            <a className="btn btn-ghost" href="#portal-videos">
+              Watch walkthroughs
+            </a>
             <a className="btn btn-ghost" href="#portal-access">
               How to get access
             </a>
@@ -78,6 +83,8 @@ export function CortexPatientPortal() {
           <figcaption>Product preview with sample data</figcaption>
         </figure>
       </section>
+
+      <WorkflowVideos id="portal-videos" title="Cortex Patient Portal walkthroughs" videos={portalVideos} />
 
       <section className="cortex-portal-journey" aria-labelledby="cortex-portal-journey-title">
         <div className="cortex-portal-section-intro">

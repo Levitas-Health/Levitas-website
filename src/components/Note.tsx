@@ -32,6 +32,9 @@ export function Note() {
             <a className="btn" href={AMBIENT_URL}>
               Open the ambient solution
             </a>
+            <a className="btn btn-ghost" href="/ambient#ambient-videos">
+              Watch Ambient in action
+            </a>
           </p>
           <ul className="ambient-points">
             <li>

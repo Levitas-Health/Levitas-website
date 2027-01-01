@@ -51,6 +51,7 @@ export function CortexOverview() {
           <div className="hero-actions">
             <a className="btn" href={CORTEX_DEMO_URL}>Request a Cortex demo</a>
             <a className="btn btn-ghost" href="#cortex-pricing">See pricing</a>
+            <a className="btn btn-ghost" href={`${CORTEX_WORKFLOWS_PATH}#provider-videos`}>Watch walkthroughs</a>
           </div>
         </div>
         <nav className="cortex-launch" aria-label="Cortex product sign-in">
@@ -132,6 +133,7 @@ export function CortexOverview() {
           </p>
           <div className="hero-actions">
             <a className="btn btn-ghost" href={CORTEX_PORTAL_PATH}>Explore the patient portal</a>
+            <a className="cortex-text-link" href={`${CORTEX_PORTAL_PATH}#portal-videos`}>Watch patient workflows <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <img

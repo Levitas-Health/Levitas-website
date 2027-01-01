@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.340
+Open SMART Health Links from the patient sidebar.
+
+00:00:01.440 --> 00:00:08.690
+Generate a short-lived share link. The sample link is hidden in the recording.
+
+00:00:08.790 --> 00:00:13.380
+Use server-side verification to confirm that the sample link resolves.

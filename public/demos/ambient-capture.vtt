@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.979
+Open New scribe and enter the demo patient name.
+
+00:00:06.019 --> 00:00:10.091
+Choose a note template for the visit.
+
+00:00:10.131 --> 00:00:14.125
+Confirm that the patient has agreed to recording.
+
+00:00:14.165 --> 00:00:21.725
+Record the visit using the selected microphone. The middle of the recording is shortened here.
+
+00:00:21.765 --> 00:00:25.210
+Finish the recording and submit the audio to the demo environment.
+
+00:00:25.250 --> 00:00:29.696
+Open Note history to find the draft.

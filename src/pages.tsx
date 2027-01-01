@@ -17,12 +17,14 @@ import { DayTimeline } from "./components/DayTimeline"
 import { Patient } from "./components/Patient"
 import { PilotForm } from "./components/Pilot"
 import { EvidenceScene, EhrsScene, RevenueScene, VoiceScene } from "./components/Scenes"
+import { WorkflowVideos } from "./components/WorkflowVideos"
 import { YearRing } from "./components/YearRing"
 import { CortexOverview, CortexPricing } from "./cortex/CortexOverview"
 import { CortexPatientPortal } from "./cortex/CortexPatientPortal"
 import { CortexWorkflows } from "./cortex/CortexWorkflows"
 import { CORTEX_PATH, CORTEX_PORTAL_PATH, CORTEX_WORKFLOWS_PATH, cortexPages } from "./cortex/content"
 import type { DocPath } from "./routes"
+import { ambientVideos } from "./workflow-videos"
 import "./pricing.css"
 
 type CortexPath = keyof typeof cortexPages
@@ -275,6 +277,9 @@ function AmbientPage() {
             <a className="btn btn-ghost" href="/evidence">
               The evidence engine
             </a>
+            <a className="btn btn-ghost" href="#ambient-videos">
+              Watch walkthroughs
+            </a>
           </p>
         </div>
 
@@ -319,6 +324,13 @@ function AmbientPage() {
           </div>
         </div>
       </div>
+
+      <WorkflowVideos
+        id="ambient-videos"
+        title="Levitas Ambient walkthroughs"
+        description="Recorded with sample data and simulated note processing."
+        videos={ambientVideos}
+      />
 
       <section className="doc-block-wide" data-reveal>
         <h2>Before, during, after</h2>

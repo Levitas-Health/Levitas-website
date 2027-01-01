@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Start from the workspace and enter a synthetic name and date of birth to create a chart.
+
+00:00:08.500 --> 00:00:14.000
+Search the patient directory and open the matching chart.
+
+00:00:14.000 --> 00:00:21.000
+Open the schedule, choose a calendar slot, and create an ambulatory visit for the registered patient.
+
+00:00:23.500 --> 00:00:30.500
+Mark the planned visit as arrived, then move it to in progress when the clinician is ready.
