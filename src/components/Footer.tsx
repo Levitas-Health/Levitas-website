@@ -1,5 +1,5 @@
 import { AMBIENT_URL, COMPANY, CONTACT_EMAIL, SITE_URL } from "../content"
-import { CORTEX_PATH, CORTEX_PORTAL_PATH } from "../cortex/content"
+import { CORTEX_PATH, CORTEX_PORTAL_PATH, CORTEX_PROVIDER_URL } from "../cortex/content"
 
 const year = new Date().getFullYear()
 
@@ -8,6 +8,7 @@ const columns = [
     heading: "Product",
     links: [
       { href: CORTEX_PATH, label: "Cortex EHR" },
+      { href: CORTEX_PROVIDER_URL, label: "Cortex Provider sign-in ↗" },
       { href: CORTEX_PORTAL_PATH, label: "Cortex Patient Portal" },
       { href: "/ambient", label: "Ambient in depth" },
       { href: "/evidence", label: "Evidence engine" },

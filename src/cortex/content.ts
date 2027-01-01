@@ -5,7 +5,7 @@ export const CORTEX_WORKFLOWS_PATH = "/cortex/workflows"
 export const CORTEX_PORTAL_PATH = "/cortex/patient-portal"
 export const CORTEX_MARK_URL = "/cortex/mark.svg"
 
-export const CORTEX_PROVIDER_URL = "https://cortex-provider-885606591032.us-central1.run.app/overview"
+export const CORTEX_PROVIDER_URL = "https://provider.cortex.levitas.health/signin"
 export const CORTEX_PATIENT_URL = "https://patient.cortex.levitas.health/"
 export const CORTEX_ADMIN_URL = "https://cortex.levitas.health/"
 export const CORTEX_DEMO_URL = `mailto:${CONTACT_EMAIL}?subject=Cortex%20EHR%20demo%20and%20pricing`
