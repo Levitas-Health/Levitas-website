@@ -13,6 +13,12 @@ const productPages = {
     image: '/ambient-mark.png',
     icon: '/ambient-app-icon.svg',
   },
+  '/evidence': {
+    title: 'Evidence engine — levitas',
+    description: 'Explore how Levitas links evidence to documentation and watch a clinician trace a draft note to the transcript.',
+    image: '/demos/ambient-review.webp',
+    icon: '/ambient-app-icon.svg',
+  },
   '/pricing': {
     title: 'Pricing — levitas',
     description: 'See pricing for Cortex outpatient EHR and Levitas Ambient. Request a quote for your practice.',
