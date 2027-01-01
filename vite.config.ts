@@ -5,8 +5,86 @@ import { defineConfig, type Plugin } from 'vite'
 import { SITE_URL } from './src/content.ts'
 import { cortexPages } from './src/cortex/content.ts'
 
+// Static HTML shells for every remaining SPA route so GitHub Pages serves
+// a real 200 (not the 404.html fallback) with per-route title/meta.
+const additionalPages = {
+  '/mission': {
+    title: 'Mission — levitas',
+    description: 'Levitas puts a year of patient data into the chart before the clinician prescribes. Read the mission behind the platform.',
+    image: '/favicon.svg',
+    icon: '/favicon.svg',
+  },
+  '/platform': {
+    title: 'Platform — levitas',
+    description: 'Four rooms, one record: voice agents, ambient documentation, revenue cycle, and the patient app on a single clinical record.',
+    image: '/favicon.svg',
+    icon: '/favicon.svg',
+  },
+  '/voice': {
+    title: 'Voice agents — levitas',
+    description: 'The practice line, answered: scheduling, refills, and routing written back into the chart, around the clock.',
+    image: '/favicon.svg',
+    icon: '/favicon.svg',
+  },
+  '/revenue': {
+    title: 'Revenue cycle — levitas',
+    description: 'Getting paid starts at the signed note. Coding context carried through from the same encounter the clinician just signed.',
+    image: '/favicon.svg',
+    icon: '/favicon.svg',
+  },
+  '/patients': {
+    title: 'Patient app — levitas',
+    description: 'The record between visits: medication requests, supplies, mood, diet, activity, and vaccines shared with the practice.',
+    image: '/favicon.svg',
+    icon: '/favicon.svg',
+  },
+  '/ehrs': {
+    title: 'EHR integrations — levitas',
+    description: 'Levitas reads and writes across 70+ EHRs, including legacy systems that never published a clean API.',
+    image: '/favicon.svg',
+    icon: '/favicon.svg',
+  },
+  '/compare': {
+    title: 'Compare scribes — levitas',
+    description: 'Abridge, Suki, Heidi, Commure, and OpenEvidence compared with Levitas Ambient — evidence, labels, and decision support side by side.',
+    image: '/favicon.svg',
+    icon: '/favicon.svg',
+  },
+  '/pilot': {
+    title: 'Start a pilot — levitas',
+    description: 'Pilot Levitas Ambient with a small group of clinicians on real visits, your templates, and your EHR.',
+    image: '/favicon.svg',
+    icon: '/favicon.svg',
+  },
+  '/faq': {
+    title: 'FAQ — levitas',
+    description: 'Pricing, templates, evidence, EHR writeback, HIPAA, and SOC 2 — answered plainly.',
+    image: '/favicon.svg',
+    icon: '/favicon.svg',
+  },
+  '/privacy': {
+    title: 'Privacy policy — levitas',
+    description: 'How Levitas collects, uses, and protects practice and patient information. Effective December 1, 2026.',
+    image: '/favicon.svg',
+    icon: '/favicon.svg',
+  },
+  '/terms': {
+    title: 'Terms of use — levitas',
+    description: 'Terms for using the Levitas website and products, including Ambient pricing and clinical responsibilities.',
+    image: '/favicon.svg',
+    icon: '/favicon.svg',
+  },
+  '/compliance': {
+    title: 'Compliance — levitas',
+    description: 'Levitas handles protected health information under HIPAA business associate agreements; the security program follows SOC 2.',
+    image: '/favicon.svg',
+    icon: '/favicon.svg',
+  },
+}
+
 const productPages = {
   ...cortexPages,
+  ...additionalPages,
   '/ambient': {
     title: 'Ambient solution — levitas',
     description: 'See how Levitas Ambient helps clinicians document visits and review draft notes with the evidence attached.',
@@ -39,6 +117,16 @@ function staticPages(): Plugin {
       copyFileSync('dist/index.html', 'dist/404.html')
       const base = readFileSync('dist/index.html', 'utf8')
       const metadataBlock = /<!-- page-metadata:start -->[\s\S]*?<!-- page-metadata:end -->/
+      // Keep in sync with src/routes.ts docPaths (+ cortex pages).
+      const expectedRoutes = [
+        '/mission', '/platform', '/voice', '/ambient', '/evidence', '/revenue', '/patients',
+        '/ehrs', '/cortex', '/cortex/workflows', '/cortex/patient-portal', '/compare', '/pricing',
+        '/pilot', '/faq', '/privacy', '/terms', '/compliance',
+      ]
+      const missing = expectedRoutes.filter((path) => !(path in productPages))
+      if (missing.length > 0) {
+        throw new Error(`static-pages: missing pre-rendered shells for routes: ${missing.join(', ')}`)
+      }
       for (const [path, page] of Object.entries(productPages)) {
         const url = `${SITE_URL}${path}/`
         const title = escapeHtml(page.title)
