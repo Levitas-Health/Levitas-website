@@ -51,6 +51,7 @@
 .pricing-product .hero-actions {
   align-items: center;
   margin: 0;
+  align-self: end;
 }
 
 .pricing-product .cortex-rates {
@@ -76,8 +77,8 @@
 
 .pricing-product .cortex-rates strong {
   color: var(--fg);
-  font-family: "Avenir Next", system-ui, sans-serif;
-  font-weight: 650;
+  font-family: var(--sans);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   font-size: clamp(1.85rem, 4.6vw, 3rem);
   letter-spacing: -0.04em;
@@ -147,6 +148,17 @@
   }
 
   .pricing-inclusions ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+.pricing-contact-band {
+  margin-top: clamp(1.45rem, 4.2vw, 3.25rem);
+}
+
+@media (max-width: 560px) {
+  .pricing-product .cortex-rates {
     grid-template-columns: minmax(0, 1fr);
   }
 }

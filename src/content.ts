@@ -231,22 +231,27 @@ export type CompareLevel = "core" | "adjacent" | "none"
 export const compareVendors = [
   {
     name: "Abridge",
+    where: "Ambient scribe",
     note: "Enterprise ambient documentation with deep health-system and EHR integration.",
   },
   {
     name: "Suki",
+    where: "Voice assistant",
     note: "Voice-first assistant for documentation and administrative actions.",
   },
   {
     name: "Heidi",
+    where: "Ambient scribe",
     note: "Fast, simple AI scribe deployment used in many countries and specialties.",
   },
   {
     name: "Commure",
+    where: "Ambient + revenue cycle",
     note: "Ambient documentation paired with administrative and revenue-cycle automation.",
   },
   {
     name: "OpenEvidence",
+    where: "Evidence search",
     note: "AI evidence search for clinicians — cited answers from medical literature and guidelines, not a scribe.",
   },
 ]

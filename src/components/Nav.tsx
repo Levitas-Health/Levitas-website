@@ -7,7 +7,6 @@ const platformMenu = [
   { href: "/revenue", label: "Revenue cycle", desc: "Coding context from the signed note" },
   { href: "/patients", label: "Patient app", desc: "The record between visits" },
   { href: "/ehrs", label: "EHR integrations", desc: "How Levitas connects to your existing chart" },
-  { href: "/platform", label: "The platform", desc: "Four rooms, one record" },
 ]
 
 export function Nav({ currentPath = "/" }: { currentPath?: string }) {
@@ -78,10 +77,6 @@ export function Nav({ currentPath = "/" }: { currentPath?: string }) {
               Ambient <span aria-hidden="true">▾</span>
             </a>
             <div className="nav-drop-panel">
-              <a href="/ambient" onClick={close} aria-current={isCurrent("/ambient")}>
-                <strong>Ambient in depth</strong>
-                <span>Copilot, corpus, labels, linked evidence</span>
-              </a>
               <a href="/compare" onClick={close} aria-current={isCurrent("/compare")}>
                 <strong>Compare scribes</strong>
                 <span>Abridge, Suki, Heidi, Commure, OpenEvidence</span>

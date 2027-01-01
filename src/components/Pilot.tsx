@@ -49,7 +49,7 @@ export function PilotForm() {
         </label>
         <label>
           Role
-          <select name="role" defaultValue="" required>
+          <select name="role" defaultValue="" required aria-label="Role">
             <option value="" disabled>
               Select
             </option>
@@ -60,7 +60,7 @@ export function PilotForm() {
         </label>
         <label className="span">
           What do you want to see
-          <select name="interest" defaultValue="The whole platform" required>
+          <select name="interest" defaultValue="The whole platform" aria-label="What do you want to see">
             {interests.map((interest) => (
               <option key={interest}>{interest}</option>
             ))}
@@ -77,7 +77,8 @@ export function PilotForm() {
       {opened && (
         <p className="form-status" role="status">
           Your email app should open a note to {CONTACT_EMAIL}. If it does
-          not, write to that address directly.
+          not, write to that address directly:{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
       )}
     </form>

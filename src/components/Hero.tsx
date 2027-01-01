@@ -65,17 +65,17 @@ export function Hero() {
             </p>
           </div>
 
-          <div className="hero-actions" data-reveal data-d="4">
+          <div className="hero-actions hero-actions--center" data-reveal data-d="4">
             <a className="btn" href="/pilot">
               Request a pilot
             </a>
             <a className="btn btn-ghost" href="/ambient">
               Explore Ambient
             </a>
-            <a className="btn btn-ghost" href="/compare">
-              Compare scribes
-            </a>
           </div>
+          <p className="hero-compare-link" data-reveal data-d="5">
+            <a href="/compare">Compare scribes →</a>
+          </p>
           <p className="trust-row" data-reveal data-d="5">
             70+ EHR writeback<span aria-hidden="true">·</span>HIPAA business associate
             agreement<span aria-hidden="true">·</span>SOC 2 program<span aria-hidden="true">·</span>
@@ -83,14 +83,14 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="hero-scene" data-reveal data-d="3">
+        <div className="hero-scene" data-reveal data-d="4">
           <YearRing />
           <span className="hero-chip hero-chip--a" aria-hidden="true">Chart · in view</span>
           <span className="hero-chip hero-chip--b" aria-hidden="true">Every line cited</span>
           <span className="hero-chip hero-chip--c" aria-hidden="true">Signed · written back</span>
         </div>
 
-        <aside className="brief-strip" data-reveal aria-label="Example brief a clinician sees before the visit">
+        <aside className="brief-strip" data-reveal data-d="5" aria-label="Example brief a clinician sees before the visit">
           <header className="preview-top">
             <span>Before the visit — example brief</span>
             <span>Primary care · hypertension, type 2 diabetes</span>

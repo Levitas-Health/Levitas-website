@@ -1,13 +1,18 @@
 .ambient-demo-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  align-items: center;
-  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: start;
+  gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  padding-block: clamp(0.5rem, 2vw, 1.25rem);
 }
 
-.ambient-demo-layout--visit,
-.ambient-demo-layout--tools {
-  align-items: start;
+section.doc-block-wide .ambient-demo-layout {
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+section.doc-block-wide.ambient-demo-layout {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--border);
 }
 
 .ambient-demo-layout--visit .phase-rail {
@@ -16,7 +21,7 @@
 }
 
 .ambient-demo-layout--visit .phase {
-  padding: 0.9rem 1rem;
+  padding: 1.15rem 1.25rem;
 }
 
 .ambient-demo-layout--visit .phase:nth-child(2) {
@@ -24,8 +29,9 @@
 }
 
 .ambient-demo-scope {
-  margin: 0.65rem 0 0;
+  margin: 0.85rem 0 0;
   font-size: 0.88rem;
+  color: var(--muted);
 }
 
 .ambient-demo-layout--tools {
@@ -33,7 +39,18 @@
   margin-bottom: 1rem;
 }
 
-@media (max-width: 860px) {
+.ambient-demo-layout--tools .tools-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.ambient-demo-layout--tools .tool-row {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+@media (max-width: 980px) {
   .ambient-demo-layout {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -142,11 +142,15 @@ export function Note() {
           </section>
 
           <footer className="sign">
-            <span>{allApproved ? "All sections approved" : "Approve each section"}</span>
-            <span className="sign-line" />
-            <span className={allApproved ? "sign-ready" : "sign-wait"}>
-              {allApproved ? "Ready to sign" : "Sign"}
+            <span>
+              {allApproved
+                ? "All sections approved"
+                : `${sections.filter((id) => approved[id]).length} of ${sections.length} approved`}
             </span>
+            <span className="sign-line" aria-hidden="true" />
+            <button type="button" className="btn sign-btn" disabled={!allApproved}>
+              {allApproved ? "Ready to sign" : "Sign"}
+            </button>
           </footer>
         </article>
       </div>
@@ -170,7 +174,7 @@ function Approve({
       aria-pressed={Boolean(approved)}
       onClick={() => onToggle(id)}
     >
-      {approved ? "Approved" : "Verify"}
+      {approved ? "✓ Approved" : "Verify"}
     </button>
   )
 }

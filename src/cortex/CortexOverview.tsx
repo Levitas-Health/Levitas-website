@@ -175,6 +175,15 @@ export function CortexPricing({ inPricingPage = false }: { inPricingPage?: boole
           <dd><strong>${CORTEX_PROVIDER_PRICE}</strong><span>per provider</span></dd>
         </div>
       </dl>
+      <div className="pricing-inclusions">
+        <h3>Included in every quote</h3>
+        <ul>
+          <li>Scope confirmed in writing before you start</li>
+          <li>Onboarding and data migration guidance</li>
+          <li>Patient portal with scheduling and records</li>
+          <li>Support from the Levitas team</li>
+        </ul>
+      </div>
     </section>
   )
 }

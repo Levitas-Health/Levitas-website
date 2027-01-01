@@ -113,7 +113,7 @@ const LEVEL_LABEL: Record<CompareLevel, string> = {
 
 function levelMark(level: CompareLevel) {
   return (
-    <span className={`lvl lvl-${level}`} aria-label={LEVEL_LABEL[level]} title={LEVEL_LABEL[level]}>
+    <span className={`lvl lvl-${level}`} role="img" aria-label={LEVEL_LABEL[level]} title={LEVEL_LABEL[level]}>
       {level === "core" ? "●" : level === "adjacent" ? "◐" : "○"}
     </span>
   )
@@ -281,7 +281,7 @@ function AmbientPage() {
             <a className="btn btn-ghost" href="/evidence">
               The evidence engine
             </a>
-            <a className="btn btn-ghost" href="#ambient-capture-demos">
+            <a className="btn btn-ghost hero-watch-link" href="#ambient-capture-demos">
               Watch walkthroughs
             </a>
           </p>
@@ -404,7 +404,7 @@ function AmbientPage() {
             libraryHref={AMBIENT_LIBRARY_HREF}
           />
         </div>
-        <p>
+        <p className="tools-faq-link">
           <a href="/faq">Documentation tools, explained in the FAQ →</a>
         </p>
       </section>
@@ -858,10 +858,11 @@ function PilotPage() {
         </div>
       </div>
 
-      <p className="trust-row pilot-trust" data-reveal>
-        HIPAA business associate agreement<span aria-hidden="true">·</span>SOC 2 program
-        <span aria-hidden="true">·</span>The clinician signs every note
-      </p>
+      <ul className="trust-row pilot-trust" data-reveal>
+        <li>HIPAA business associate agreement</li>
+        <li>SOC 2 program</li>
+        <li>The clinician signs every note</li>
+      </ul>
     </div>
   )
 }
@@ -882,27 +883,33 @@ function ComparePage() {
 
       <div className="vendor-grid" data-reveal aria-label="The scribes compared">
         <article className="vendor-card vendor-card--ambient">
-          <p className="tool-where">levitas</p>
+          <p className="tool-where">Levitas Ambient</p>
           <h3>Ambient</h3>
           <p>Ambient scribe plus a clinical evidence engine — copilot, corpus, labels, linked evidence.</p>
         </article>
         {compareVendors.map((vendor) => (
           <article className="vendor-card" key={vendor.name}>
-            <p className="tool-where">Scribe</p>
+            <p className="tool-where">{vendor.where}</p>
             <h3>{vendor.name}</h3>
             <p>{vendor.note}</p>
           </article>
         ))}
+        <a className="vendor-card vendor-card--cta" href="/pilot">
+          <p className="tool-where">Test it yourself</p>
+          <h3>See it on your visits</h3>
+          <p>Run Ambient on real encounters — evidence attached.</p>
+          <span className="card-link">Request a pilot →</span>
+        </a>
       </div>
 
       <section className="doc-block-wide" data-reveal>
         <h2>Capabilities, side by side</h2>
         <p className="legend-row">
-          <span><b className="lvl lvl-core">●</b> Core capability</span>
-          <span><b className="lvl lvl-adjacent">◐</b> Partial or adjacent</span>
-          <span><b className="lvl lvl-none">○</b> Not emphasized publicly</span>
+          <span><span className="lvl lvl-core" aria-hidden="true">●</span> Core capability — built in</span>
+          <span><span className="lvl lvl-adjacent" aria-hidden="true">◐</span> Partial — adjacent feature, not the core</span>
+          <span><span className="lvl lvl-none" aria-hidden="true">○</span> Not emphasized publicly</span>
         </p>
-        <div className="compare-wrap">
+        <div className="compare-wrap" tabIndex={0} role="region" aria-label="Capabilities comparison table">
           <table className="compare-table">
             <thead>
               <tr>
@@ -998,11 +1005,11 @@ function Pricing() {
           </div>
           <dl className="cortex-rates" aria-label="Ambient billing plans in US dollars">
             <div>
-              <dt>Monthly</dt>
+              <dt>Monthly <span>Billed monthly</span></dt>
               <dd><strong>${AMBIENT_PRICE}</strong><span>per clinician, per month</span></dd>
             </div>
             <div>
-              <dt>Annual</dt>
+              <dt>Annual <span>Billed yearly</span></dt>
               <dd><strong>${AMBIENT_YEAR}</strong><span>per clinician, per year</span></dd>
             </div>
           </dl>
@@ -1021,19 +1028,12 @@ function Pricing() {
         </section>
       </div>
 
-      <section className="pricing-contact" aria-labelledby="practice-pricing-title">
+      <div className="cta-band pricing-contact-band" data-reveal>
         <div>
           <h2 id="practice-pricing-title">Practice-wide pricing</h2>
-          <p>Ask about pricing for voice agents, revenue cycle, and the patient app.</p>
-        </div>
-        <a className="btn btn-ghost" href={`mailto:${CONTACT_EMAIL}`}>Contact our team</a>
-      </section>
-      <div className="cta-band" data-reveal>
-        <div>
-          <h2>The rest of the platform</h2>
           <p>
             Voice agents, revenue cycle, and the patient app sit on the same record and are
-            priced with the practice — not as a second ambient fee.
+            priced with the practice — not as a second ambient fee. Ask for a practice quote.
           </p>
         </div>
         <p className="hero-actions">
@@ -1041,7 +1041,7 @@ function Pricing() {
             Request a pilot
           </a>
           <a className="btn btn-ghost" href={`mailto:${CONTACT_EMAIL}`}>
-            {CONTACT_EMAIL}
+            Contact our team
           </a>
         </p>
       </div>
@@ -1068,7 +1068,7 @@ const faqs = [
   },
   {
     q: "Can we use our own templates?",
-    a: "Yes. A practice can keep as many templates as it uses. The draft follows that structure, section by section, and each section is approved before the note is ready to sign.",
+    a: "Yes — unlimited. A practice can keep as many note templates as it uses, by specialty or visit type, at no per-template or per-note charge. Ambient drafts into the chosen template section by section, and each section is approved before the note is ready to sign.",
   },
   {
     q: "What are dot phrases and macros?",
@@ -1127,7 +1127,7 @@ const faqs = [
 function Faq() {
   const groups: { title: string; items: number[] }[] = [
     { title: "Product and pricing", items: [0, 1, 2, 3] },
-    { title: "Ambient, templates and evidence", items: [4, 5, 6, 10, 11, 12, 13] },
+    { title: "Ambient, templates and evidence", items: [4, 5, 10, 11, 12, 13] },
     { title: "EHRs, patients and billing", items: [7, 8, 9] },
     { title: "Starting, privacy and security", items: [14, 15, 16, 17] },
   ]
@@ -1150,13 +1150,40 @@ function Faq() {
               <details key={faqs[index].q}>
                 <summary>{faqs[index].q}</summary>
                 <p>{faqs[index].a}</p>
+                {faqLinks[index] && (
+                  <p className="faq-more">
+                    <a href={faqLinks[index].href}>{faqLinks[index].label} →</a>
+                  </p>
+                )}
               </details>
             ))}
           </div>
         </section>
       ))}
+
+      <div className="cta-band" data-reveal>
+        <div>
+          <h2>Still deciding?</h2>
+          <p>Run Ambient on a handful of real encounters — evidence attached — or write to us.</p>
+        </div>
+        <p className="hero-actions">
+          <a className="btn" href="/pilot">
+            Request a pilot
+          </a>
+          <a className="btn btn-ghost" href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
+          </a>
+        </p>
+      </div>
     </div>
   )
+}
+
+const faqLinks: Record<number, { href: string; label: string }> = {
+  10: { href: "/compare", label: "See the side-by-side comparison" },
+  11: { href: "/evidence", label: "Meet the six public sources" },
+  14: { href: "/pilot", label: "Request a pilot" },
+  15: { href: "/compliance", label: "How HIPAA and SOC 2 work here" },
 }
 
 
@@ -1349,8 +1376,9 @@ function Compliance() {
         </p>
       </div>
 
+      <p className="doc-meta">Last updated December 1, 2026</p>
       <div className="compliance-grid">
-        <article className="price-card">
+        <article className="price-card compliance-card">
           <p className="kicker">HIPAA</p>
           <h2>A business associate, under agreement.</h2>
           <p>
@@ -1366,7 +1394,7 @@ function Compliance() {
             <li>The practice is told if information is compromised</li>
           </ul>
         </article>
-        <article className="price-card">
+        <article className="price-card compliance-card">
           <p className="kicker">SOC 2</p>
           <h2>Security, availability, confidentiality.</h2>
           <p>
@@ -1388,7 +1416,7 @@ function Compliance() {
         <h2>What this covers</h2>
         <p>
           Visit audio, chart context, device readings, and what a patient records in the app are
-          in scope when a practice connects them. The privacy policy says what is collected. The
+          in scope when a practice connects them. The <a href="/privacy">privacy policy</a> says what is collected. The <a href="/terms">terms of use</a> set the contact-light version. The
           clinician still reviews and signs the note. levitas does not diagnose or prescribe.
         </p>
       </section>
