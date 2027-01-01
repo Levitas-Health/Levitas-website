@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react"
 import { AMBIENT_URL } from "../content"
+import { CORTEX_PATH } from "../cortex/content"
 
 const platformMenu = [
   { href: "/voice", label: "Voice agents", desc: "Front office, answered around the clock" },
   { href: "/revenue", label: "Revenue cycle", desc: "Coding context from the signed note" },
   { href: "/patients", label: "Patient app", desc: "The record between visits" },
+  { href: "/ehrs", label: "EHR integrations", desc: "How Levitas connects to your existing chart" },
   { href: "/platform", label: "The platform", desc: "Four rooms, one record" },
 ]
 
@@ -90,11 +92,11 @@ export function Nav({ currentPath = "/" }: { currentPath?: string }) {
               </a>
             </div>
           </div>
-          <a href="/patients" onClick={close}>
+          <a href="/patients" onClick={close} aria-current={isCurrent("/patients")}>
             Patients
           </a>
-          <a href="/ehrs" onClick={close}>
-            EHRs
+          <a href={CORTEX_PATH} onClick={close} aria-current={isCurrent(CORTEX_PATH)}>
+            Cortex EHR
           </a>
           <a href="/pricing" onClick={close} aria-current={isCurrent("/pricing")}>
             Pricing

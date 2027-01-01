@@ -1,0 +1,418 @@
+.doc.cortex-product-doc {
+  padding-block: 0 clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.doc.cortex-product-doc::before {
+  content: none;
+}
+
+.cortex-product-doc > .cortex-portal-page,
+.cortex-product-doc > .cortex-workflow-page {
+  padding-top: clamp(1.6rem, 4.5vw, 3.6rem);
+}
+
+.cortex-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  grid-template-areas: "copy photo" "launch launch";
+  align-items: center;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: clamp(2rem, 4vw, 3.5rem);
+  padding-top: clamp(3rem, 6.5vw, 6rem);
+}
+
+.cortex-hero-copy {
+  grid-area: copy;
+}
+
+.cortex-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 1.4rem;
+  color: var(--fg);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.cortex-wordmark img {
+  flex: none;
+}
+
+.cortex-hero h1 {
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  text-wrap: initial;
+  max-width: 12ch;
+}
+
+.cortex-hero .lead {
+  max-width: 45ch;
+}
+
+.cortex-hero .hero-actions {
+  margin-top: 1.65rem;
+}
+
+.cortex-hero-image {
+  grid-area: photo;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.15;
+  object-fit: cover;
+  object-position: 47% center;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.cortex-launch {
+  grid-area: launch;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: 0 6px 24px -20px rgba(4, 47, 46, 0.55);
+}
+
+.cortex-launch a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: clamp(1rem, 2.1vw, 1.5rem);
+  text-decoration: none;
+}
+
+.cortex-launch a + a {
+  border-inline-start: 1px solid var(--border);
+}
+
+.cortex-launch a:hover strong {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cortex-launch strong,
+.cortex-launch small {
+  display: block;
+}
+
+.cortex-launch small {
+  color: var(--muted);
+  margin-top: 0.1rem;
+  font-size: 0.86rem;
+}
+
+.cortex-launch a > span:last-child {
+  color: var(--accent);
+  flex: none;
+}
+
+.cortex-overview-section {
+  margin-top: clamp(3.5rem, 8vw, 6.8rem);
+}
+
+.cortex-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.55rem 1.8rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(1.2rem, 3vw, 2.1rem);
+}
+
+.cortex-section-heading h2,
+.cortex-ai h2,
+.cortex-pricing h2 {
+  margin: 0;
+}
+
+.cortex-text-link {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  font-weight: 600;
+}
+
+.cortex-text-link:hover {
+  color: var(--accent-hover);
+}
+
+.cortex-workflow-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4.2rem);
+}
+
+.cortex-workflow-preview figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.cortex-workflow-preview figure img,
+.cortex-patient-spotlight img {
+  width: 100%;
+  height: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
+}
+
+.cortex-workflow-preview figcaption {
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.cortex-visit-stages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cortex-visit-stages li {
+  padding: 0.88rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cortex-visit-stages li:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.cortex-visit-stages .kicker {
+  margin: 0 0 0.25rem;
+}
+
+.cortex-visit-stages h3 {
+  margin: 0 0 0.25rem;
+}
+
+.cortex-visit-stages h3 a {
+  text-decoration-color: transparent;
+  text-underline-offset: 0.18em;
+}
+
+.cortex-visit-stages h3 a:hover {
+  color: var(--accent-hover);
+  text-decoration-color: currentColor;
+}
+
+.cortex-visit-stages li > p:last-child {
+  color: var(--muted);
+  margin: 0;
+}
+
+.cortex-ai {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.25rem, 6vw, 5rem);
+  align-items: center;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  margin-top: clamp(3.5rem, 8vw, 6.8rem);
+  background: var(--deep);
+  color: var(--deep-fg);
+  border-radius: var(--r-lg);
+}
+
+.cortex-ai .kicker,
+.cortex-ai-copy p {
+  color: var(--deep-muted);
+}
+
+.cortex-ai-copy p {
+  margin: 0;
+}
+
+.cortex-ai-copy p + p {
+  margin-top: 0.9rem;
+}
+
+.cortex-ai a {
+  color: var(--deep-fg);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.cortex-ai a:focus-visible {
+  outline-color: var(--deep-fg);
+}
+
+.cortex-patient-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 5rem);
+}
+
+.cortex-patient-spotlight p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.cortex-patient-spotlight .hero-actions {
+  margin-top: 1.25rem;
+}
+
+.cortex-pricing {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1.2rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+
+.cortex-pricing-copy > p {
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+}
+
+.cortex-pricing .hero-actions {
+  align-items: center;
+  margin-top: 1.3rem;
+}
+
+.cortex-rates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.cortex-rates > div {
+  padding: clamp(0.65rem, 2.5vw, 1.4rem);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+
+.cortex-rates dt {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.cortex-rates dd {
+  margin: 0.25rem 0 0;
+}
+
+.cortex-rates strong {
+  display: block;
+  color: var(--accent-hover);
+  font-size: clamp(2rem, 4.7vw, 3.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+}
+
+.cortex-rates span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.cortex-subnav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.cortex-subnav .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1rem, 3vw, 2.15rem);
+}
+
+.cortex-subnav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 45px;
+  padding: 0.4rem 0;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.cortex-subnav a:hover,
+.cortex-subnav a[aria-current="page"] {
+  color: var(--accent-hover);
+}
+
+.cortex-subnav a[aria-current="page"] {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.cortex-home-promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.4rem;
+  margin-block: clamp(1.5rem, 4vw, 3.25rem) clamp(3rem, 6vw, 4.75rem);
+  padding: clamp(1.15rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+
+.cortex-home-promo div {
+  flex: 1;
+  min-width: min(220px, 100%);
+}
+
+.cortex-home-promo h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.cortex-home-promo p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+}
+
+.cortex-home-promo .btn {
+  gap: 0.55rem;
+}
+
+.cortex-integration-crosslink {
+  color: var(--muted);
+  margin: 0;
+}
+
+.cortex-integration-crosslink a {
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .cortex-hero,
+  .cortex-workflow-preview,
+  .cortex-ai,
+  .cortex-patient-spotlight,
+  .cortex-pricing,
+  .cortex-launch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cortex-hero {
+    grid-template-areas: "copy" "launch" "photo";
+    gap: 1.5rem;
+    padding-top: 2.6rem;
+  }
+
+  .cortex-hero .btn {
+    padding-inline: 1.1rem;
+  }
+
+  .cortex-hero-image {
+    aspect-ratio: 1.55;
+  }
+
+  .cortex-launch a + a {
+    border-inline-start: 0;
+    border-top: 1px solid var(--border);
+  }
+}

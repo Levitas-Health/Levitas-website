@@ -17,9 +17,15 @@ import { Patient } from "./components/Patient"
 import { PilotForm } from "./components/Pilot"
 import { EvidenceScene, EhrsScene, RevenueScene, VoiceScene } from "./components/Scenes"
 import { YearRing } from "./components/YearRing"
+import { CortexOverview, CortexPricing } from "./cortex/CortexOverview"
+import { CortexPatientPortal } from "./cortex/CortexPatientPortal"
+import { CortexWorkflows } from "./cortex/CortexWorkflows"
+import { CORTEX_PATH, CORTEX_PORTAL_PATH, CORTEX_WORKFLOWS_PATH, cortexPages } from "./cortex/content"
 import type { DocPath } from "./routes"
 
-const titles: Record<DocPath, string> = {
+type CortexPath = keyof typeof cortexPages
+
+const titles: Record<Exclude<DocPath, CortexPath>, string> = {
   "/mission": "Mission",
   "/platform": "Platform",
   "/voice": "Voice agents",
@@ -37,9 +43,19 @@ const titles: Record<DocPath, string> = {
   "/compliance": "Compliance",
 }
 
+const cortexNavigation = [
+  { href: CORTEX_PATH, label: "Cortex EHR" },
+  { href: CORTEX_WORKFLOWS_PATH, label: "Clinical workflows" },
+  { href: CORTEX_PORTAL_PATH, label: "Patient portal" },
+]
+
+function isCortexPath(path: DocPath): path is CortexPath {
+  return Object.hasOwn(cortexPages, path)
+}
+
 export function DocPage({ path }: { path: DocPath }) {
   useEffect(() => {
-    document.title = `${titles[path]} — ${COMPANY}`
+    document.title = isCortexPath(path) ? cortexPages[path].title : `${titles[path]} — ${COMPANY}`
     const target = window.location.hash
       ? document.getElementById(window.location.hash.slice(1))
       : null
@@ -51,7 +67,19 @@ export function DocPage({ path }: { path: DocPath }) {
   }, [path])
 
   return (
-    <main id="top" className={`doc doc-${path.slice(1)}`}>
+    <main id="top" className={`doc doc-${path.slice(1).replaceAll("/", "-")}${isCortexPath(path) ? " cortex-product-doc" : ""}`}>
+      {isCortexPath(path) && (
+        <nav className="cortex-subnav" aria-label="Cortex product pages">
+          <div className="wrap">
+            {cortexNavigation.map(({ href, label }) => (
+              <a href={href} key={href} aria-current={href === path ? "page" : undefined}>{label}</a>
+            ))}
+          </div>
+        </nav>
+      )}
+      {path === CORTEX_PATH && <CortexOverview />}
+      {path === CORTEX_WORKFLOWS_PATH && <CortexWorkflows />}
+      {path === CORTEX_PORTAL_PATH && <CortexPatientPortal />}
       {path === "/mission" && <MissionPage />}
       {path === "/platform" && <PlatformPage />}
       {path === "/voice" && <VoicePage />}
@@ -622,6 +650,10 @@ function PatientsPage() {
         </p>
       </div>
       <Patient />
+      <section className="doc-block">
+        <h2>Looking for the Cortex Patient Portal?</h2>
+        <p><a href={CORTEX_PORTAL_PATH}>Find sign-in and access instructions for your practice’s portal.</a></p>
+      </section>
     </div>
   )
 }
@@ -661,6 +693,10 @@ function EhrsPage() {
           <EhrsScene />
         </div>
       </div>
+
+      <p className="cortex-integration-crosslink">
+        Evaluating an outpatient EHR for your clinic? <a href={CORTEX_PATH}>Explore Cortex EHR.</a>
+      </p>
 
       <section className="doc-block-wide" data-reveal>
         <ol className="moves">
@@ -866,13 +902,20 @@ function Pricing() {
   return (
     <div className="wrap doc-wrap">
       <div className="page-hero">
-        <p className="kicker">Pricing</p>
-        <h1>Ambient, ${AMBIENT_PRICE} a month or ${AMBIENT_YEAR} a year.</h1>
-        <p className="lead">
-          One price for the note a clinician signs. The year of the patient is already in it.
+        <h1>Pricing for your practice</h1>
+        <p className="lead">Explore starting rates for Cortex EHR and plans for Levitas Ambient.</p>
+        <p className="hero-actions">
+          <a className="btn btn-ghost" href="#cortex-pricing">Cortex EHR</a>
+          <a className="btn btn-ghost" href="#ambient-pricing">Levitas Ambient</a>
         </p>
       </div>
 
+      <CortexPricing inPricingPage />
+
+      <section className="doc-block" id="ambient-pricing" aria-labelledby="ambient-pricing-title">
+        <h2 id="ambient-pricing-title">Levitas Ambient pricing</h2>
+        <p>Choose monthly or yearly billing for your ambient documentation plan.</p>
+      </section>
       <div className="price-grid">
         <article className="price-card">
           <p className="kicker">Monthly</p>

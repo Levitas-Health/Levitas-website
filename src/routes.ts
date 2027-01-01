@@ -1,3 +1,5 @@
+import { CORTEX_PATH, CORTEX_PORTAL_PATH, CORTEX_WORKFLOWS_PATH } from "./cortex/content"
+
 export const docPaths = [
   "/mission",
   "/platform",
@@ -7,6 +9,9 @@ export const docPaths = [
   "/revenue",
   "/patients",
   "/ehrs",
+  CORTEX_PATH,
+  CORTEX_WORKFLOWS_PATH,
+  CORTEX_PORTAL_PATH,
   "/compare",
   "/pricing",
   "/pilot",

@@ -6,6 +6,7 @@ import { Hero } from "./components/Hero"
 import { Nav } from "./components/Nav"
 import { Note } from "./components/Note"
 import { Platform } from "./components/Platform"
+import { CortexHomePromo } from "./cortex/CortexOverview"
 import { DocPage } from "./pages"
 import { isDocPath } from "./routes"
 import { useReveal } from "./useReveal"
@@ -81,6 +82,7 @@ export default function App() {
         <main id="top">
           <Hero />
           <Platform />
+          <CortexHomePromo />
           <Note />
           <EvidenceStrip />
           <Ehrs />

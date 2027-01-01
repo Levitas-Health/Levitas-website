@@ -1,0 +1,285 @@
+.cortex-portal-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.16fr);
+  gap: clamp(1.75rem, 4.8vw, 4.8rem);
+  align-items: center;
+  padding-block: clamp(0.5rem, 2.6vw, 2rem) clamp(3.6rem, 7vw, 6rem);
+}
+
+.cortex-portal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.45rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.cortex-portal-brand:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.cortex-portal-brand img {
+  border-radius: 9px;
+}
+
+.cortex-portal-hero h1 {
+  max-width: 11ch;
+  font-size: clamp(2.8rem, 5.5vw, 4.9rem);
+  text-wrap: pretty;
+}
+
+.cortex-portal-intro .lead {
+  max-width: 40ch;
+}
+
+.cortex-portal-preview {
+  margin: 0;
+}
+
+.cortex-portal-preview-stage {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  min-height: clamp(18rem, 33vw, 27rem);
+  padding: clamp(0.7rem, 2vw, 1.45rem);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.cortex-portal-desktop {
+  grid-column: 1 / -2;
+  grid-row: 1 / span 5;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.cortex-portal-desktop img,
+.cortex-portal-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cortex-portal-phone {
+  grid-column: 11 / -1;
+  grid-row: 3 / -1;
+  align-self: end;
+  overflow: hidden;
+  padding: 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--deep);
+  box-shadow: var(--shadow-lift);
+}
+
+.cortex-portal-phone img {
+  border-radius: 17px;
+}
+
+.cortex-portal-preview figcaption {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  text-align: right;
+}
+
+.cortex-portal-journey,
+.cortex-portal-record {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  align-items: start;
+  gap: clamp(1.4rem, 6.3vw, 6.25rem);
+  padding-block: clamp(2.5rem, 6vw, 4.75rem);
+  border-top: 1px solid var(--border);
+}
+
+.cortex-portal-section-intro p,
+.cortex-portal-journey-list p,
+.cortex-portal-record-list dd {
+  margin: 0;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.cortex-portal-journey-list,
+.cortex-portal-record-list {
+  margin: 0;
+  padding: 0;
+}
+
+.cortex-portal-journey-list {
+  list-style: none;
+}
+
+.cortex-portal-journey-list li {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 0.72fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: clamp(0.5rem, 2.4vw, 1.75rem);
+  padding: 1.12rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cortex-portal-journey-list li:first-child {
+  padding-top: 0;
+}
+
+.cortex-portal-journey-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.cortex-portal-journey-list h3 {
+  margin: 0;
+}
+
+.cortex-portal-record {
+  gap: clamp(1.5rem, 5vw, 5.25rem);
+}
+
+.cortex-portal-record-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.8vw, 1.8rem);
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.cortex-portal-record-list dt {
+  margin-bottom: 0.3rem;
+  color: var(--fg);
+  font-weight: 650;
+}
+
+.cortex-portal-record-list dd {
+  font-size: 0.97rem;
+}
+
+.cortex-portal-access {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.65rem 3rem;
+  padding: clamp(1.4rem, 4vw, 3rem);
+  color: var(--deep-fg);
+  border-radius: var(--r-lg);
+  background: var(--deep);
+}
+
+.cortex-portal-access h2 {
+  text-wrap: pretty;
+}
+
+.cortex-portal-access ol {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-left: 1.35rem;
+  color: var(--deep-muted);
+}
+
+.cortex-portal-access li {
+  padding-left: 0.2rem;
+}
+
+.cortex-portal-access-actions {
+  display: grid;
+  justify-items: start;
+  gap: 0.8rem;
+}
+
+.cortex-portal-access-actions .btn {
+  color: var(--deep);
+  border-color: var(--accent-soft);
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+
+.cortex-portal-access-actions .btn:hover {
+  color: var(--deep);
+  border-color: var(--deep-fg);
+  background: var(--deep-fg);
+}
+
+.cortex-portal-access-actions a:not(.btn) {
+  color: var(--deep-fg);
+  text-underline-offset: 0.18em;
+}
+
+.cortex-portal-access-actions a:focus-visible {
+  outline-color: var(--accent-soft);
+}
+
+.cortex-portal-practice-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 1.55rem 0 0;
+  color: var(--muted);
+}
+
+.cortex-portal-practice-link a {
+  color: var(--accent-hover);
+  font-weight: 650;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 56rem) {
+  .cortex-portal-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cortex-portal-hero h1 {
+    max-width: 16ch;
+  }
+
+  .cortex-portal-preview {
+    width: min(100%, 37rem);
+  }
+
+  .cortex-portal-preview-stage {
+    min-height: clamp(16rem, 64vw, 26rem);
+  }
+}
+
+@media (max-width: 42rem) {
+  .cortex-portal-journey,
+  .cortex-portal-record {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 32rem) {
+  .cortex-portal-journey-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cortex-portal-preview-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding-block: clamp(0.9rem, 5vw, 1.35rem);
+  }
+
+  .cortex-portal-desktop {
+    display: none;
+  }
+
+  .cortex-portal-phone {
+    width: min(70%, 13.5rem);
+  }
+}
