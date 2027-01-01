@@ -44,6 +44,9 @@ export function Footer() {
       <div className="wrap footer-grid">
         <div className="footer-brand">
           <a className="logo" href="/">
+            <svg className="logo-mark" viewBox="0 0 28 16" aria-hidden="true">
+              <path d="M1 10h5l3-7 4 11 3-6h11" />
+            </svg>
             {COMPANY}
           </a>
           <p>

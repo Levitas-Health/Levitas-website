@@ -108,7 +108,7 @@ export function Hero() {
             ))}
           </ul>
           <p className="preview-foot">
-            Home blood pressure, vaccines, diet, and activity sit in the same
+            Home readings, vaccines, diet, and activity sit in the same
             brief. Cited in the note the clinician signs.
           </p>
         </aside>

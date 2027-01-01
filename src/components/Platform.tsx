@@ -4,7 +4,7 @@ const teasers: Record<string, string> = {
   voice: "The practice line, answered — booked, routed, remembered.",
   ambient: "The note, with linked evidence and a cited copilot.",
   revenue: "Coding context carried from the signed note.",
-  care: "Mood, devices, medications — the year between visits.",
+  care: "Mood, medications, prevention — the year between visits.",
 }
 
 export function Platform() {

@@ -41,7 +41,7 @@ export function Note() {
             <li>
               <strong>Linked evidence.</strong>
               A line that uses the chart or the year links to the entry, lab,
-              or device reading it came from.
+              or record entry it came from.
             </li>
             <li>
               <strong>Section approval.</strong>

@@ -8,7 +8,7 @@ const moods = [
   { id: "light", label: "Light" },
 ]
 
-export function Patient() {
+export function Patient({ embedded = false }: { embedded?: boolean } = {}) {
   const [mood, setMood] = useState("steady")
   const [requested, setRequested] = useState(false)
   const [ordered, setOrdered] = useState(false)
@@ -97,8 +97,8 @@ export function Patient() {
         </div>
 
         <div data-reveal data-d="1">
-          <p className="kicker">Patient app</p>
-          <h2 id="patient-title">The year has somewhere to live.</h2>
+          {!embedded && <p className="kicker">Patient app</p>}
+          <h2 id="patient-title">{embedded ? "Request, log, and keep the year." : "The year has somewhere to live."}</h2>
           <p className="dek">
             Between visits, patients request medications, order the medical
             supplies they need, and keep a record of mood, anxiety, vaccines,

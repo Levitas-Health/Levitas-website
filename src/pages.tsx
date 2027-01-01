@@ -718,7 +718,7 @@ function PatientsPage() {
           cited in the note.
         </p>
       </div>
-      <Patient />
+      <Patient embedded />
       <section className="doc-block">
         <h2>Looking for the Cortex Patient Portal?</h2>
         <p><a href={CORTEX_PORTAL_PATH}>Find sign-in and access instructions for your practice’s portal.</a></p>
@@ -1028,6 +1028,23 @@ function Pricing() {
         </div>
         <a className="btn btn-ghost" href={`mailto:${CONTACT_EMAIL}`}>Contact our team</a>
       </section>
+      <div className="cta-band" data-reveal>
+        <div>
+          <h2>The rest of the platform</h2>
+          <p>
+            Voice agents, revenue cycle, and the patient app sit on the same record and are
+            priced with the practice — not as a second ambient fee.
+          </p>
+        </div>
+        <p className="hero-actions">
+          <a className="btn" href="/pilot">
+            Request a pilot
+          </a>
+          <a className="btn btn-ghost" href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
+          </a>
+        </p>
+      </div>
     </div>
   )
 }
