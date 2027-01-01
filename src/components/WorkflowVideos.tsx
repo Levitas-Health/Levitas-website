@@ -20,10 +20,21 @@ export function WorkflowVideos({ id, title, description = "Recorded in a demo wo
   description?: string
   videos: readonly [WorkflowVideo, ...WorkflowVideo[]]
 }) {
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useState(() => {
+    const requested = new URLSearchParams(window.location.search).get("video")
+    return Math.max(0, videos.findIndex((item) => item.id === requested))
+  })
+  const [filter, setFilter] = useState("")
   const player = useRef<HTMLVideoElement>(null)
   const video = videos[index]
   const source = `/demos/${video.id}.mp4`
+  const search = filter.trim().toLowerCase()
+  const matches = videos
+    .map((item, position) => ({ item, position }))
+    .filter(({ item }) => {
+      const content = [item.title, item.description, ...item.chapters.flatMap(({ title, detail }) => [title, detail])]
+      return content.some((text) => text.toLowerCase().includes(search))
+    })
 
   function playChapter(at: number) {
     if (!player.current) return
@@ -62,7 +73,18 @@ export function WorkflowVideos({ id, title, description = "Recorded in a demo wo
         <div className="workflow-video-guide">
           {videos.length > 1 && (
             <div className="workflow-video-playlist" role="group" aria-label="Choose a walkthrough">
-              {videos.map((item, position) => (
+              {videos.length > 4 && (
+                <input
+                  className="workflow-video-filter"
+                  type="search"
+                  aria-label={`Search ${title}`}
+                  placeholder="Find a workflow"
+                  value={filter}
+                  onChange={(event) => setFilter(event.currentTarget.value)}
+                />
+              )}
+              {!matches.length && <p className="workflow-video-empty" role="status">No walkthroughs match this search.</p>}
+              {matches.map(({ item, position }) => (
                 <button
                   aria-controls={`${id}-player`}
                   aria-pressed={index === position}

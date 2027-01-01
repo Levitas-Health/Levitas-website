@@ -135,15 +135,84 @@ export const providerVideos = [
         detail: "The encounter holds billing details and an eligibility workflow. This visit uses a synthetic practice without a connected payer."
       }
     ]
+  },
+  {
+    id: "cortex-provider-addendum",
+    title: "Review a signed note and add an addendum",
+    description: "Reopen a completed visit, review the signed version, and attach a separately attributed addendum.",
+    duration: 14,
+    chapters: [
+      {
+        at: 0,
+        title: "Reopen a completed visit",
+        detail: "Open a completed visit from the synthetic patient’s chart."
+      },
+      {
+        at: 3.6,
+        title: "Read the signed version",
+        detail: "Open the signed text and confirm the original note is locked."
+      },
+      {
+        at: 7.2,
+        title: "Attach a dated addendum",
+        detail: "Add a separately attributed clarification and reload the chart to verify it was saved."
+      }
+    ]
+  },
+  {
+    id: "cortex-provider-duplicate-review",
+    title: "Review a possible duplicate chart",
+    description: "Use the duplicate review step during patient registration and reopen the matching chart.",
+    duration: 11,
+    chapters: [
+      {
+        at: 0,
+        title: "Start a registration",
+        detail: "Enter the identifying details for a patient already in the test clinic."
+      },
+      {
+        at: 5.1,
+        title: "Review the potential match",
+        detail: "Compare the patient name and date of birth before deciding which chart to use."
+      },
+      {
+        at: 7,
+        title: "Reopen the matching chart",
+        detail: "Select the existing patient record to continue care without duplicating the chart."
+      }
+    ]
+  },
+  {
+    id: "cortex-provider-eprescribing",
+    title: "Check prescribing access and prepare a plan",
+    description: "Find e-prescribing in the chart, check whether enrollment is available, and save a sample medication plan to the care-team worklist.",
+    duration: 15,
+    chapters: [
+      {
+        at: 0,
+        title: "Open e-prescribing in the patient chart",
+        detail: "Open Medications and check whether the account is enrolled with a prescribing service."
+      },
+      {
+        at: 4.3,
+        title: "Prepare a chart-only medication plan",
+        detail: "Enter a fictional medication and proposed instructions. This creates a review task."
+      },
+      {
+        at: 9.8,
+        title: "Open the saved task",
+        detail: "Verify that the plan is in the care-team task list and awaits clinician review."
+      }
+    ]
   }
 ] as const satisfies readonly [WorkflowVideo, ...WorkflowVideo[]]
 
 export const adminVideos = [
   {
-    id: "cortex-admin-records",
-    title: "Find and review a record",
-    description: "Search the workspace, open the patient record, and inspect its version history and FHIR data.",
-    duration: 23,
+    id: "cortex-admin-record-history",
+    title: "Find a record and compare versions",
+    description: "Search the workspace, open a patient record, and compare entries from its version history.",
+    duration: 24,
     chapters: [
       {
         at: 0,
@@ -162,8 +231,8 @@ export const adminVideos = [
       },
       {
         at: 15,
-        title: "Read the FHIR resource",
-        detail: "Return to the record and view its structured JSON."
+        title: "Compare versions and return to the chart",
+        detail: "Move between saved versions, then return to the current record details."
       }
     ]
   },
@@ -196,48 +265,76 @@ export const adminVideos = [
     ]
   },
   {
-    id: "cortex-admin-intake",
+    id: "cortex-admin-form-builder",
     title: "Design and preview patient intake",
     description: "Create a draft questionnaire, edit a question in the visual builder, and preview the patient form.",
-    duration: 20,
+    duration: 29,
     chapters: [
       {
         at: 0,
         title: "Create a draft questionnaire",
-        detail: "Start a sample intake form with a required question and optional notes."
+        detail: "Fill in the form title and add a required visit question in the editor."
       },
       {
-        at: 4,
+        at: 13,
         title: "Edit the form in the builder",
         detail: "Change a question in the visual builder and save the draft."
       },
       {
-        at: 12,
+        at: 21,
         title: "Preview the patient form",
         detail: "Open the preview and enter a sample answer to check how the form reads."
       }
     ]
   },
   {
-    id: "cortex-admin-configuration",
-    title: "Configure access and import data",
-    description: "Create a sample access policy, review registered clients, and submit a synthetic FHIR bundle.",
+    id: "cortex-admin-policy-import",
+    title: "Configure access and review an import",
+    description: "Create a read-only policy, find registered clients, and review the results of a sample FHIR file import.",
     duration: 24,
     chapters: [
       {
         at: 0,
-        title: "Define an access policy",
-        detail: "Create a sample policy that permits read-only access to appointment and schedule resources."
+        title: "Create a read-only access policy",
+        detail: "Use the record form to grant read-only access to sample appointment records."
+      },
+      {
+        at: 11,
+        title: "Review registered applications",
+        detail: "Find the clinic’s registered applications without displaying their credentials."
+      },
+      {
+        at: 15,
+        title: "Import a FHIR file",
+        detail: "Upload a sample bundle of clinic departments and verify the result in the status table."
+      },
+      {
+        at: 18,
+        title: "Review a partial result",
+        detail: "One item succeeded and one needs attention. Read the status and details for each item."
+      }
+    ]
+  },
+  {
+    id: "cortex-admin-clinic-directory",
+    title: "Create and update a clinic directory entry",
+    description: "Add a sample organization, correct its display name, and review the saved history.",
+    duration: 20,
+    chapters: [
+      {
+        at: 0,
+        title: "Create a clinic directory entry",
+        detail: "Enter a sample clinic department and save it in the organization directory."
       },
       {
         at: 7,
-        title: "Review registered applications",
-        detail: "Open the list of registered clients for this project."
+        title: "Update the directory name",
+        detail: "Open the structured edit form and save a correction."
       },
       {
-        at: 12,
-        title: "Import a sample FHIR bundle",
-        detail: "Use the batch utility to create a demo department and verify that the transaction succeeded."
+        at: 13,
+        title: "Review who changed the record",
+        detail: "Open History and inspect the saved versions of the directory entry."
       }
     ]
   }
@@ -278,30 +375,25 @@ export const portalVideos = [
     ]
   },
   {
-    id: "cortex-portal-checkin",
-    title: "Try SMART check-in with a testing wallet",
-    description: "Authorize a SMART testing wallet, review the screening information it shares, and send it to the practice.",
-    duration: 13,
+    id: "cortex-portal-smart-check-in",
+    title: "Check in with a SMART test wallet",
+    description: "Review synthetic screening answers and send the check-in to the practice.",
+    duration: 11,
     chapters: [
       {
         at: 0,
-        title: "Start from the patient dashboard",
-        detail: "Open visit check-in in the patient dashboard."
+        title: "Find the testing wallet in visit check-in",
+        detail: "Open the check-in workspace and choose the synthetic SMART test wallet."
       },
       {
-        at: 1.65,
-        title: "Connect a SMART testing wallet",
-        detail: "Connect a SMART testing wallet and choose which synthetic information to share."
+        at: 4.44,
+        title: "Review the information the wallet returned",
+        detail: "Read the synthetic screening responses in the check-in review before sending them."
       },
       {
-        at: 3.84,
-        title: "Review the shared screening response",
-        detail: "Inspect the shared responses before sending them to the practice."
-      },
-      {
-        at: 8.37,
-        title: "Confirm that check-in was sent",
-        detail: "Confirm that the preview check-in reached the care team."
+        at: 8.24,
+        title: "Send check-in and confirm delivery",
+        detail: "The confirmation tells you that your care team can review the information you sent."
       }
     ]
   },
@@ -395,25 +487,150 @@ export const portalVideos = [
     ]
   },
   {
-    id: "cortex-portal-sharing",
+    id: "cortex-portal-smart-link",
     title: "Create and verify a SMART Health Link",
-    description: "Create a time-limited SMART Health Link and verify that the receiving side can read the sample record.",
+    description: "Create a time-limited link and check access to the shared records.",
+    duration: 11,
+    chapters: [
+      {
+        at: 0,
+        title: "Set up a time-limited share link",
+        detail: "Open SMART Health Links and enter a recipient name so you can check access before sharing."
+      },
+      {
+        at: 2.44,
+        title: "Generate the share link",
+        detail: "Create a time-limited link and review its expiry. The link stays private when you use the Copy action."
+      },
+      {
+        at: 5.9,
+        title: "Check access and verify shared records",
+        detail: "Run both checks and read the patient-friendly confirmation before sharing."
+      }
+    ]
+  },
+  {
+    id: "cortex-portal-renewal-message",
+    title: "Ask your care team about a medication renewal",
+    description: "Open a medication in your shared record and send a secure renewal question to the practice.",
+    duration: 21,
+    chapters: [
+      {
+        at: 0,
+        title: "Open a medication in your record",
+        detail: "Open a medication from the health record and read the refill information."
+      },
+      {
+        at: 5.03,
+        title: "Start a secure renewal message",
+        detail: "Choose the secure message link and select a member of the care team."
+      },
+      {
+        at: 13.72,
+        title: "Send and confirm the request",
+        detail: "Send a renewal question for the practice to review and verify it in the thread."
+      }
+    ]
+  },
+  {
+    id: "cortex-portal-inbox-reply",
+    title: "Reply to a secure message and browse the inbox",
+    description: "Open an ongoing discussion, reply, return to the inbox, and find completed conversations.",
     duration: 13,
     chapters: [
       {
         at: 0,
-        title: "Open SMART Health Links",
-        detail: "Open SMART Health Links from the patient sidebar."
+        title: "Find an ongoing conversation",
+        detail: "Open Messages and select an existing thread to review its previous message."
       },
       {
-        at: 1.44,
-        title: "Generate a short-lived sample link",
-        detail: "Generate a short-lived share link. The sample link is hidden in the recording."
+        at: 3.85,
+        title: "Reply to the care team",
+        detail: "Add a reply to the existing conversation. The portal keeps the new message with the original thread."
       },
       {
-        at: 8.79,
-        title: "Verify the sample link",
-        detail: "Use server-side verification to confirm that the sample link resolves."
+        at: 7.52,
+        title: "Return to the inbox and review completed threads",
+        detail: "Use the back link to move between threads on a narrow screen. The Completed tab shows conversations the team has closed."
+      }
+    ]
+  },
+  {
+    id: "cortex-portal-account",
+    title: "Update your profile and review your care team",
+    description: "Review and update your profile, find the care team, check insurance information, and sign out.",
+    duration: 21,
+    chapters: [
+      {
+        at: 0,
+        title: "Find your profile and contact details",
+        detail: "Open Account settings to review the profile and contact information saved with your portal account."
+      },
+      {
+        at: 2.33,
+        title: "Update a mailing address",
+        detail: "Edit the address and save the new contact details. The portal confirms a successful update."
+      },
+      {
+        at: 9.96,
+        title: "Find your primary care provider",
+        detail: "Open Provider to see the assigned clinician and find the link to message the care team."
+      },
+      {
+        at: 13.7,
+        title: "Review insurance coverage",
+        detail: "Check the payer, subscriber identifier, and relationship on the insurance record."
+      },
+      {
+        at: 17.41,
+        title: "End the portal session",
+        detail: "Use Sign out when you are finished. The public portal returns without showing the patient record."
+      }
+    ]
+  },
+  {
+    id: "cortex-portal-appointment-retry",
+    title: "Review appointments and choose another time",
+    description: "Review confirmed and requested visits, check another month for availability, and return to the available times without requesting the selected slot.",
+    duration: 17,
+    chapters: [
+      {
+        at: 0,
+        title: "Review requested and confirmed visits",
+        detail: "The list distinguishes confirmed appointments from requests your care team still needs to review."
+      },
+      {
+        at: 2.58,
+        title: "Check another month for available times",
+        detail: "When the current month has no available times, check the next month or use the link to message your care team."
+      },
+      {
+        at: 9.02,
+        title: "Review a time, then change it",
+        detail: "Check the time zone and appointment details. Choose Change time if you want to return to the list without requesting that slot."
+      }
+    ]
+  },
+  {
+    id: "cortex-portal-access",
+    title: "Sign in and find password recovery",
+    description: "Find the recovery form and sign in with a test account. No credentials are shown.",
+    duration: 14,
+    chapters: [
+      {
+        at: 0,
+        title: "Find the portal sign-in",
+        detail: "Start at the practice’s portal sign-in page. Use the account your care team provided."
+      },
+      {
+        at: 3.43,
+        title: "Find password recovery",
+        detail: "Choose Reset Password if you need help. The practice must have email delivery configured to complete recovery."
+      },
+      {
+        at: 8.81,
+        title: "Sign in with your portal account",
+        detail: "Enter the private sign-in details and continue to your dashboard. The recording hides all account credentials."
       }
     ]
   }
@@ -488,6 +705,80 @@ export const ambientVideos = [
         at: 21,
         title: "Copy the reviewed note",
         detail: "Copy the reviewed note for use in the destination chart."
+      }
+    ]
+  },
+  {
+    id: "ambient-dictionary",
+    title: "Set a preferred spelling in Ambient",
+    description: "Open Documentation tools to manage your personal dictionary. Add a correction in the demo workspace and verify the saved entry.",
+    duration: 14,
+    chapters: [
+      {
+        at: 0,
+        title: "Open the documentation tools",
+        detail: "Open the Documentation tools workspace."
+      },
+      {
+        at: 3,
+        title: "Find the personal dictionary",
+        detail: "Choose Personal dictionary in the defaults section."
+      },
+      {
+        at: 6,
+        title: "Save a preferred spelling",
+        detail: "Enter a misspelling and the preferred text, then select Add."
+      },
+      {
+        at: 12,
+        title: "Verify the saved entry",
+        detail: "Locate the spelling correction in your saved entries."
+      }
+    ]
+  },
+  {
+    id: "ambient-microphone",
+    title: "Resolve a blocked microphone before recording",
+    description: "See the consent check and the troubleshooting guidance shown when the browser blocks microphone access.",
+    duration: 11,
+    chapters: [
+      {
+        at: 0,
+        title: "Check consent before recording",
+        detail: "Enter visit details. Recording stays disabled until you confirm consent."
+      },
+      {
+        at: 4,
+        title: "Confirm consent and start",
+        detail: "Confirm patient consent and select Start recording."
+      },
+      {
+        at: 8,
+        title: "Recognize a blocked microphone",
+        detail: "Read the in-app browser permission guidance and return once access is enabled."
+      }
+    ]
+  },
+  {
+    id: "ambient-note-history",
+    title: "Find and reopen a note in Ambient",
+    description: "Use Note history to search by patient name, narrow the results, and reopen a saved encounter note.",
+    duration: 11,
+    chapters: [
+      {
+        at: 0,
+        title: "Open Note history",
+        detail: "Open Note history to see recent encounters."
+      },
+      {
+        at: 1,
+        title: "Find a patient’s past notes",
+        detail: "Search by patient name and check the filtered results."
+      },
+      {
+        at: 6,
+        title: "Reopen a saved note",
+        detail: "Select the matching encounter to reopen its saved note."
       }
     ]
   }

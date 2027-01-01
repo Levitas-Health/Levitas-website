@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.300
+Open Medications and check whether the account is enrolled with a prescribing service.
+
+00:00:04.300 --> 00:00:09.800
+Enter a fictional medication and proposed instructions. This creates a review task.
+
+00:00:09.800 --> 00:00:14.680
+Verify that the plan is in the care-team task list and awaits clinician review.

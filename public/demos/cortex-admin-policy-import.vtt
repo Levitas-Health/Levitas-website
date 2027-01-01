@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Use the record form to grant read-only access to sample appointment records.
+
+00:00:11.000 --> 00:00:15.000
+Find the clinic’s registered applications without displaying their credentials.
+
+00:00:15.000 --> 00:00:18.000
+Upload a sample bundle of clinic departments and verify the result in the status table.
+
+00:00:18.000 --> 00:00:24.240
+One item succeeded and one needs attention. Read the status and details for each item.

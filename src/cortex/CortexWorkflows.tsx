@@ -55,6 +55,10 @@ const phases = [
         detail: "Record an order from the encounter and mark the specific report version reviewed. When manual result entry is enabled for the practice, staff can enter results directly.",
       },
       {
+        title: "Prepare medication plans and e-prescriptions",
+        detail: "Save a medication plan for clinician review. Enrolled prescribers can open the practice’s ScriptSure or DoseSpot workflow for final review, signing, and pharmacy transmission.",
+      },
+      {
         title: "Coordinate referrals",
         detail: "Draft a referral, record its outcome, and attach a coordination task for the care team.",
       },
@@ -77,7 +81,7 @@ const practiceAreas = [
   },
   {
     title: "Connections that require setup",
-    detail: "Live lab delivery, e-prescribing, eligibility checks, claims, and e-fax require compatible vendors and practice-specific configuration.",
+    detail: "Live lab delivery, eligibility checks, claims, and e-fax require compatible vendors and practice-specific configuration. Pharmacy transmission requires an enabled e-prescribing service and an enrolled prescriber.",
   },
 ]
 
