@@ -1,4 +1,4 @@
-import { CORTEX_ADMIN_URL, CORTEX_DEMO_URL, CORTEX_PATH, CORTEX_PORTAL_PATH, CORTEX_PROVIDER_URL } from "./content"
+import { CORTEX_ADMIN_URL, CORTEX_DEMO_URL, CORTEX_MARK_URL, CORTEX_PATH, CORTEX_PORTAL_PATH, CORTEX_PROVIDER_URL } from "./content"
 import "./cortex-workflows.css"
 
 const phases = [
@@ -85,7 +85,7 @@ export function CortexWorkflows() {
       <header className="cortex-workflow-hero">
         <div className="cortex-workflow-intro">
           <a className="cortex-workflow-brand" href={CORTEX_PATH}>
-            <img src="/cortex/mark.png" width="31" height="31" alt="" />
+            <img src={CORTEX_MARK_URL} width="31" height="31" alt="" />
             Cortex EHR
           </a>
           <h1>Run the outpatient visit from intake to <em>follow-up.</em></h1>

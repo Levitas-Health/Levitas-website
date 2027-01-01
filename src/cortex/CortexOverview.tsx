@@ -2,6 +2,7 @@ import {
   CORTEX_ADMIN_URL,
   CORTEX_CLINIC_PRICE,
   CORTEX_DEMO_URL,
+  CORTEX_MARK_URL,
   CORTEX_PATH,
   CORTEX_PATIENT_URL,
   CORTEX_PORTAL_PATH,
@@ -38,7 +39,7 @@ export function CortexOverview() {
       <section className="wrap cortex-hero" aria-labelledby="cortex-title">
         <div className="cortex-hero-copy">
           <p className="cortex-wordmark">
-            <img src="/cortex/mark.png" alt="" width="36" height="36" />
+            <img src={CORTEX_MARK_URL} alt="" width="36" height="36" />
             <span>Cortex EHR</span>
           </p>
           <h1 id="cortex-title">The outpatient EHR for the <em>whole visit.</em></h1>
@@ -154,7 +155,10 @@ export function CortexPricing({ inPricingPage = false }: { inPricingPage?: boole
   return (
     <section className="cortex-pricing" id="cortex-pricing" aria-labelledby="cortex-pricing-title">
       <div className="cortex-pricing-copy">
-        <h2 id="cortex-pricing-title">Cortex EHR pricing</h2>
+        <h2 className="product-logo-label" id="cortex-pricing-title">
+          <img src={CORTEX_MARK_URL} alt="" width="36" height="36" />
+          Cortex EHR pricing
+        </h2>
         <p>Ask for a practice quote to confirm billing terms, onboarding, and the integrations you need.</p>
         <div className="hero-actions">
           <a className="btn" href={CORTEX_DEMO_URL}>Request a quote</a>
@@ -178,7 +182,7 @@ export function CortexPricing({ inPricingPage = false }: { inPricingPage?: boole
 export function CortexHomePromo() {
   return (
     <section className="wrap cortex-home-promo" aria-labelledby="cortex-home-title">
-      <img src="/cortex/mark.png" alt="" width="52" height="52" loading="lazy" />
+      <img src={CORTEX_MARK_URL} alt="" width="52" height="52" loading="lazy" />
       <div>
         <h2 id="cortex-home-title">Cortex EHR</h2>
         <p>Scheduling, charting, and a patient portal in one outpatient EHR.</p>

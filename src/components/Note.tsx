@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { AMBIENT_URL } from "../content"
+import { AMBIENT_MARK_URL, AMBIENT_URL } from "../content"
 
 const sections = ["history", "htn", "dm", "mood", "prevention"] as const
 
@@ -17,7 +17,10 @@ export function Note() {
     <section id="note" className="note-section" aria-labelledby="note-title">
       <div className="wrap note-grid">
         <div className="note-intro" data-reveal>
-          <p className="kicker">Ambient solution</p>
+          <p className="product-logo-label product-logo-label--name">
+            <img src={AMBIENT_MARK_URL} alt="" width="36" height="36" />
+            Levitas Ambient
+          </p>
           <h2 id="note-title">The page they actually sign.</h2>
           <p>
             The draft follows the practice's template. The year shows up in

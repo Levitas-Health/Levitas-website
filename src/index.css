@@ -380,6 +380,23 @@ p {
   stroke-linejoin: round;
 }
 
+.product-logo-label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.product-logo-label img {
+  flex: none;
+}
+
+.product-logo-label--name {
+  margin: 0 0 1.15rem;
+  color: var(--fg);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
 .nav-links {
   display: flex;
   align-items: center;

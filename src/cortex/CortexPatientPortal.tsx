@@ -1,5 +1,5 @@
 import { CONTACT_EMAIL } from "../content"
-import { CORTEX_PATH, CORTEX_PATIENT_URL, CORTEX_WORKFLOWS_PATH } from "./content"
+import { CORTEX_MARK_URL, CORTEX_PATH, CORTEX_PATIENT_URL, CORTEX_WORKFLOWS_PATH } from "./content"
 import "./cortex-patient-portal.css"
 
 const visitFeatures = [
@@ -38,7 +38,7 @@ export function CortexPatientPortal() {
       <section className="cortex-portal-hero" aria-labelledby="cortex-portal-title">
         <div className="cortex-portal-intro">
           <a className="cortex-portal-brand" href={CORTEX_PATH}>
-            <img src="/cortex/mark.png" alt="" width="34" height="34" />
+            <img src={CORTEX_MARK_URL} alt="" width="34" height="34" />
             Cortex EHR
           </a>
           <h1 id="cortex-portal-title">Cortex Patient Portal</h1>

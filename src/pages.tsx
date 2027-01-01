@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import {
+  AMBIENT_MARK_URL,
   AMBIENT_PRICE,
   AMBIENT_URL,
   AMBIENT_YEAR,
@@ -256,7 +257,10 @@ function AmbientPage() {
         }}
       >
         <div className="amb-hero-copy">
-          <p className="kicker">Ambient solution</p>
+          <p className="product-logo-label product-logo-label--name">
+            <img src={AMBIENT_MARK_URL} alt="" width="36" height="36" />
+            Levitas Ambient
+          </p>
           <h1>Ambient, with the evidence attached.</h1>
           <p className="lead">
             A scribe that drafts the note — plus an evidence engine behind the clinician.
@@ -913,7 +917,10 @@ function Pricing() {
       <CortexPricing inPricingPage />
 
       <section className="doc-block" id="ambient-pricing" aria-labelledby="ambient-pricing-title">
-        <h2 id="ambient-pricing-title">Levitas Ambient pricing</h2>
+        <h2 className="product-logo-label" id="ambient-pricing-title">
+          <img src={AMBIENT_MARK_URL} alt="" width="36" height="36" />
+          Levitas Ambient pricing
+        </h2>
         <p>Choose monthly or yearly billing for your ambient documentation plan.</p>
       </section>
       <div className="price-grid">

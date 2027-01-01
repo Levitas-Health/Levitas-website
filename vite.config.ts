@@ -2,15 +2,22 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
-import { SITE_URL } from './src/content.ts'
+import { AMBIENT_MARK_URL, SITE_URL } from './src/content.ts'
 import { cortexPages } from './src/cortex/content.ts'
 
 const productPages = {
   ...cortexPages,
+  '/ambient': {
+    title: 'Ambient solution — levitas',
+    description: 'See how Levitas Ambient helps clinicians document visits and review draft notes with the evidence attached.',
+    image: '/ambient-mark.png',
+    icon: AMBIENT_MARK_URL,
+  },
   '/pricing': {
     title: 'Pricing — levitas',
     description: 'See pricing for Cortex outpatient EHR and Levitas Ambient. Request a quote for your practice.',
     image: '/cortex/outpatient-visit.webp',
+    icon: '/favicon.svg',
   },
 }
 
@@ -31,6 +38,7 @@ function staticPages(): Plugin {
         const title = escapeHtml(page.title)
         const description = escapeHtml(page.description)
         const metadata = [
+          `<link rel="icon" type="image/svg+xml" href="${page.icon}" />`,
           `<title>${title}</title>`,
           `<meta name="description" content="${description}" />`,
           `<link rel="canonical" href="${url}" />`,

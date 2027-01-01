@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Cortex EHR</title>
+  <rect width="64" height="64" rx="14" fill="#092F2E"/>
+  <path d="M46 21.7 37 16.5H27l-11 6.4v18.2l11 6.4h10l9-5.2" fill="none" stroke="#DDFBF4" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m34.8 24.8 7.2 7.2-7.2 7.2-7.2-7.2z" fill="#48DFBA"/>
+</svg>
