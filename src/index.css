@@ -1118,7 +1118,7 @@ a.feature-card:focus-visible .card-link {
 
 .note-grid {
   display: grid;
-  grid-template-columns: 1fr 1.05fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: 3.2rem;
   align-items: start;
 }
@@ -1190,6 +1190,7 @@ a.feature-card:focus-visible .card-link {
 
 .paper-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
   font-family: var(--mono);
@@ -1241,6 +1242,7 @@ a.feature-card:focus-visible .card-link {
 .note-block .cite {
   display: inline-block;
   margin-top: 0.55rem;
+  white-space: normal;
 }
 
 .approve {
@@ -2703,12 +2705,15 @@ a.feature-card:focus-visible .card-link {
 /* ---------- responsive ---------- */
 
 @media (max-width: 980px) {
-  .note-grid,
   .patient-grid,
   .pilot-grid,
   .amb-hero,
   .intent-panel {
     grid-template-columns: 1fr;
+  }
+
+  .note-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .patient-grid {

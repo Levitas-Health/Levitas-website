@@ -1,17 +1,31 @@
 import { useRef, useState } from "react"
+import type { Ref } from "react"
+import { formatVideoTime } from "../workflow-videos"
+import type { WorkflowVideo } from "../workflow-videos"
 import "./workflow-videos.css"
 
-export type WorkflowVideo = {
-  id: string
-  title: string
-  description: string
-  duration: number
-  chapters: readonly { at: number; title: string; detail: string }[]
-}
+export function WorkflowVideoPlayer({ video, id, ref }: {
+  video: WorkflowVideo
+  id?: string
+  ref?: Ref<HTMLVideoElement>
+}) {
+  const source = `/demos/${video.id}.mp4`
 
-function formatTime(seconds: number) {
-  const wholeSeconds = Math.floor(seconds)
-  return `${Math.floor(wholeSeconds / 60)}:${String(wholeSeconds % 60).padStart(2, "0")}`
+  return (
+    <video
+      id={id}
+      ref={ref}
+      controls
+      playsInline
+      preload="none"
+      poster={`/demos/${video.id}.webp`}
+      aria-label={video.title}
+    >
+      <source src={source} type="video/mp4" />
+      <track kind="captions" src={`/demos/${video.id}.vtt`} srcLang="en" label="English" />
+      <a href={source}>Open the video file</a>
+    </video>
+  )
 }
 
 export function WorkflowVideos({ id, title, description = "Recorded in a demo workspace with sample data.", videos }: {
@@ -27,7 +41,6 @@ export function WorkflowVideos({ id, title, description = "Recorded in a demo wo
   const [filter, setFilter] = useState("")
   const player = useRef<HTMLVideoElement>(null)
   const video = videos[index]
-  const source = `/demos/${video.id}.mp4`
   const search = filter.trim().toLowerCase()
   const matches = videos
     .map((item, position) => ({ item, position }))
@@ -51,20 +64,12 @@ export function WorkflowVideos({ id, title, description = "Recorded in a demo wo
       </header>
       <div className="workflow-videos-layout">
         <div className="workflow-video-main">
-          <video
+          <WorkflowVideoPlayer
             key={video.id}
             id={`${id}-player`}
             ref={player}
-            controls
-            playsInline
-            preload="none"
-            poster={`/demos/${video.id}.webp`}
-            aria-label={video.title}
-          >
-            <source src={source} type="video/mp4" />
-            <track kind="captions" src={`/demos/${video.id}.vtt`} srcLang="en" label="English" />
-            <a href={source}>Open the video file</a>
-          </video>
+            video={video}
+          />
           <div className="workflow-video-caption">
             <h3>{video.title}</h3>
             <p>{video.description}</p>
@@ -93,7 +98,7 @@ export function WorkflowVideos({ id, title, description = "Recorded in a demo wo
                   onClick={() => setIndex(position)}
                 >
                   <span>{item.title}</span>
-                  <span className="workflow-video-time">{formatTime(item.duration)}</span>
+                  <span className="workflow-video-time">{formatVideoTime(item.duration)}</span>
                 </button>
               ))}
             </div>
@@ -106,7 +111,7 @@ export function WorkflowVideos({ id, title, description = "Recorded in a demo wo
                   aria-controls={`${id}-player`}
                   onClick={() => playChapter(chapter.at)}
                 >
-                  <span className="workflow-video-time">{formatTime(chapter.at)}</span>
+                  <span className="workflow-video-time">{formatVideoTime(chapter.at)}</span>
                   <span>
                     <strong>{chapter.title}</strong>
                     <span className="workflow-video-detail">{chapter.detail}</span>

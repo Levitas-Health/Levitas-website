@@ -94,13 +94,19 @@
 }
 
 .cortex-portal-journey,
-.cortex-portal-record {
+.cortex-portal-record,
+.cortex-portal-access-section {
   display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
   align-items: start;
-  gap: clamp(1.4rem, 6.3vw, 6.25rem);
+  column-gap: clamp(1.4rem, 5vw, 4.5rem);
+  row-gap: clamp(1.4rem, 3vw, 2.5rem);
   padding-block: clamp(2.5rem, 6vw, 4.75rem);
   border-top: 1px solid var(--border);
+}
+
+.cortex-portal-section-intro {
+  margin-bottom: 1.45rem;
 }
 
 .cortex-portal-section-intro p,
@@ -141,10 +147,6 @@
 
 .cortex-portal-journey-list h3 {
   margin: 0;
-}
-
-.cortex-portal-record {
-  gap: clamp(1.5rem, 5vw, 5.25rem);
 }
 
 .cortex-portal-record-list {
@@ -238,7 +240,10 @@
 }
 
 @media (max-width: 56rem) {
-  .cortex-portal-hero {
+  .cortex-portal-hero,
+  .cortex-portal-journey,
+  .cortex-portal-record,
+  .cortex-portal-access-section {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -252,13 +257,6 @@
 
   .cortex-portal-preview-stage {
     min-height: clamp(16rem, 64vw, 26rem);
-  }
-}
-
-@media (max-width: 42rem) {
-  .cortex-portal-journey,
-  .cortex-portal-record {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 

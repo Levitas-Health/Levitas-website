@@ -1,7 +1,10 @@
 import { useState } from "react"
 import { AMBIENT_MARK_URL, AMBIENT_URL } from "../content"
+import { ambientVideos, selectWorkflowVideos } from "../workflow-videos"
+import { WorkflowShowcase } from "./WorkflowShowcase"
 
 const sections = ["history", "htn", "dm", "mood", "prevention"] as const
+const noteReviewDemos = selectWorkflowVideos(ambientVideos, "ambient-review")
 
 type SectionId = (typeof sections)[number]
 
@@ -32,10 +35,8 @@ export function Note() {
             <a className="btn" href={AMBIENT_URL}>
               Open the ambient solution
             </a>
-            <a className="btn btn-ghost" href="/ambient#ambient-videos">
-              Watch Ambient in action
-            </a>
           </p>
+          <WorkflowShowcase id="home-ambient-demo" videos={noteReviewDemos} libraryHref="/ambient#ambient-videos" />
           <ul className="ambient-points">
             <li>
               <strong>Linked evidence.</strong>

@@ -17,6 +17,7 @@ import { DayTimeline } from "./components/DayTimeline"
 import { Patient } from "./components/Patient"
 import { PilotForm } from "./components/Pilot"
 import { EvidenceScene, EhrsScene, RevenueScene, VoiceScene } from "./components/Scenes"
+import { WorkflowShowcase } from "./components/WorkflowShowcase"
 import { WorkflowVideos } from "./components/WorkflowVideos"
 import { YearRing } from "./components/YearRing"
 import { CortexOverview, CortexPricing } from "./cortex/CortexOverview"
@@ -24,7 +25,8 @@ import { CortexPatientPortal } from "./cortex/CortexPatientPortal"
 import { CortexWorkflows } from "./cortex/CortexWorkflows"
 import { CORTEX_PATH, CORTEX_PORTAL_PATH, CORTEX_WORKFLOWS_PATH, cortexPages } from "./cortex/content"
 import type { DocPath } from "./routes"
-import { ambientVideos } from "./workflow-videos"
+import { ambientVideos, selectWorkflowVideos } from "./workflow-videos"
+import "./ambient-showcases.css"
 import "./pricing.css"
 
 type CortexPath = keyof typeof cortexPages
@@ -240,6 +242,8 @@ function PlatformPage() {
 }
 
 
+const AMBIENT_LIBRARY_HREF = "/ambient#ambient-videos"
+
 function AmbientPage() {
   const showcaseTools = [ambientTools[0], ambientTools[1], ambientTools[2], ambientTools[5]]
 
@@ -277,7 +281,7 @@ function AmbientPage() {
             <a className="btn btn-ghost" href="/evidence">
               The evidence engine
             </a>
-            <a className="btn btn-ghost" href="#ambient-videos">
+            <a className="btn btn-ghost" href="#ambient-capture-demos">
               Watch walkthroughs
             </a>
           </p>
@@ -325,39 +329,57 @@ function AmbientPage() {
         </div>
       </div>
 
-      <WorkflowVideos
-        id="ambient-videos"
-        title="Levitas Ambient walkthroughs"
-        description="Recorded with sample data and simulated note processing."
-        videos={ambientVideos}
-      />
-
       <section className="doc-block-wide" data-reveal>
         <h2>Before, during, after</h2>
-        <div className="phase-rail">
-          <div className="phase">
-            <p className="phase-when">Before</p>
-            <h3>The chart, and the year</h3>
-            <p>
-              Chart plus the patient’s year: what the patient records between visits — mood, diet,
-              activity, vaccines.
-            </p>
+        <div className="ambient-demo-layout ambient-demo-layout--visit">
+          <div>
+            <div className="phase-rail">
+              <div className="phase">
+                <p className="phase-when">Before</p>
+                <h3>The chart, and the year</h3>
+                <p>
+                  Chart plus the patient’s year: what the patient records between visits — mood, diet,
+                  activity, vaccines.
+                </p>
+              </div>
+              <div className="phase">
+                <p className="phase-when">During</p>
+                <h3>Listened, drafted in your template</h3>
+                <p>
+                  Drafted into your template, section by section — copilot available mid-visit.
+                </p>
+              </div>
+              <div className="phase">
+                <p className="phase-when">After</p>
+                <h3>Verified, signed, written back</h3>
+                <p>
+                  Approve, sign, write back. Coding context comes from the same encounter.
+                </p>
+              </div>
+            </div>
+            <p className="ambient-demo-scope">These recordings use sample data and simulated note processing.</p>
           </div>
-          <div className="phase">
-            <p className="phase-when">During</p>
-            <h3>Listened, drafted in your template</h3>
-            <p>
-              Drafted into your template, section by section — copilot available mid-visit.
-            </p>
-          </div>
-          <div className="phase">
-            <p className="phase-when">After</p>
-            <h3>Verified, signed, written back</h3>
-            <p>
-              Approve, sign, write back. Coding context comes from the same encounter.
-            </p>
-          </div>
+          <WorkflowShowcase
+            id="ambient-capture-demos"
+            videos={selectWorkflowVideos(ambientVideos, "ambient-capture", "ambient-microphone")}
+            libraryHref={AMBIENT_LIBRARY_HREF}
+          />
         </div>
+      </section>
+
+      <section className="doc-block-wide ambient-demo-layout" data-reveal>
+        <div>
+          <h2>Review and reopen notes</h2>
+          <p>
+            Check a draft against the recorded conversation, or search Note history to return
+            to a saved encounter.
+          </p>
+        </div>
+        <WorkflowShowcase
+          id="ambient-review-demos"
+          videos={selectWorkflowVideos(ambientVideos, "ambient-review", "ambient-note-history")}
+          libraryHref={AMBIENT_LIBRARY_HREF}
+        />
       </section>
 
       <section className="doc-block-wide" data-reveal>
@@ -366,19 +388,33 @@ function AmbientPage() {
           Templates, macros, and dot phrases are set up once in the pilot. Every draft
           follows them — no blank page, no retyping.
         </p>
-        <div className="tools-list">
-          {showcaseTools.map((tool) => (
-            <article className="tool-row" key={tool.name}>
-              <p className="tool-where">{tool.where}</p>
-              <h3>{tool.name}</h3>
-              <p>{tool.body}</p>
-            </article>
-          ))}
+        <div className="ambient-demo-layout ambient-demo-layout--tools">
+          <div className="tools-list">
+            {showcaseTools.map((tool) => (
+              <article className="tool-row" key={tool.name}>
+                <p className="tool-where">{tool.where}</p>
+                <h3>{tool.name}</h3>
+                <p>{tool.body}</p>
+              </article>
+            ))}
+          </div>
+          <WorkflowShowcase
+            id="ambient-customization-demos"
+            videos={selectWorkflowVideos(ambientVideos, "ambient-dictionary")}
+            libraryHref={AMBIENT_LIBRARY_HREF}
+          />
         </div>
         <p>
           <a href="/faq">Documentation tools, explained in the FAQ →</a>
         </p>
       </section>
+
+      <WorkflowVideos
+        id="ambient-videos"
+        title="Levitas Ambient walkthroughs"
+        description="Recorded with sample data and simulated note processing."
+        videos={ambientVideos}
+      />
 
       <div className="cta-band" data-reveal>
         <div>
@@ -459,6 +495,22 @@ function EvidencePage() {
             <span className="cite cite--light">2</span>
           </p>
         </div>
+      </section>
+
+      <section className="doc-block-wide ambient-demo-layout" data-reveal>
+        <div>
+          <h2>Trace a note to the transcript</h2>
+          <p>
+            In this demo encounter, a clinician follows a link from a statement in the draft to
+            the line in the transcript that supports it. The recording uses sample data and
+            simulated note processing.
+          </p>
+        </div>
+        <WorkflowShowcase
+          id="evidence-transcript-demo"
+          videos={selectWorkflowVideos(ambientVideos, "ambient-review")}
+          libraryHref={AMBIENT_LIBRARY_HREF}
+        />
       </section>
 
       <section className="doc-block-wide" data-reveal>

@@ -147,27 +147,6 @@
   gap: clamp(1.5rem, 5vw, 4.2rem);
 }
 
-.cortex-workflow-preview figure {
-  margin: 0;
-  min-width: 0;
-}
-
-.cortex-workflow-preview figure img,
-.cortex-patient-spotlight img {
-  width: 100%;
-  height: auto;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-md);
-  box-shadow: var(--shadow-card);
-}
-
-.cortex-workflow-preview figcaption {
-  margin: 0.65rem 0 0;
-  color: var(--muted);
-  font-size: 0.83rem;
-}
-
 .cortex-visit-stages {
   margin: 0;
   padding: 0;
@@ -348,10 +327,10 @@
 }
 
 .cortex-home-promo {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
-  gap: 1rem 1.4rem;
+  gap: clamp(1.4rem, 5vw, 4rem);
   margin-block: clamp(1.5rem, 4vw, 3.25rem) clamp(3rem, 6vw, 4.75rem);
   padding: clamp(1.15rem, 3vw, 2rem);
   background: var(--surface);
@@ -359,9 +338,14 @@
   border-radius: var(--r-md);
 }
 
-.cortex-home-promo div {
-  flex: 1;
-  min-width: min(220px, 100%);
+.cortex-home-promo-copy {
+  max-width: 37ch;
+}
+
+.cortex-home-promo-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
 }
 
 .cortex-home-promo h2 {
@@ -369,8 +353,8 @@
   font-size: clamp(1.4rem, 3vw, 2rem);
 }
 
-.cortex-home-promo p {
-  margin: 0.2rem 0 0;
+.cortex-home-promo-copy p {
+  margin: 0.75rem 0 1rem;
   color: var(--muted);
 }
 
@@ -392,6 +376,7 @@
   .cortex-workflow-preview,
   .cortex-ai,
   .cortex-patient-spotlight,
+  .cortex-home-promo,
   .cortex-pricing,
   .cortex-launch {
     grid-template-columns: minmax(0, 1fr);

@@ -1,0 +1,40 @@
+.ambient-demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.ambient-demo-layout--visit,
+.ambient-demo-layout--tools {
+  align-items: start;
+}
+
+.ambient-demo-layout--visit .phase-rail {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.7rem;
+}
+
+.ambient-demo-layout--visit .phase {
+  padding: 0.9rem 1rem;
+}
+
+.ambient-demo-layout--visit .phase:nth-child(2) {
+  transform: none;
+}
+
+.ambient-demo-scope {
+  margin: 0.65rem 0 0;
+  font-size: 0.88rem;
+}
+
+.ambient-demo-layout--tools {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 860px) {
+  .ambient-demo-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

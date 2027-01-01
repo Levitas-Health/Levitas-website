@@ -1,4 +1,26 @@
-import type { WorkflowVideo } from "./components/WorkflowVideos"
+export type WorkflowVideo = {
+  id: string
+  title: string
+  description: string
+  duration: number
+  chapters: readonly { at: number; title: string; detail: string }[]
+}
+
+export function formatVideoTime(seconds: number) {
+  const wholeSeconds = Math.floor(seconds)
+  return `${Math.floor(wholeSeconds / 60)}:${String(wholeSeconds % 60).padStart(2, "0")}`
+}
+
+export function selectWorkflowVideos<const Catalog extends readonly WorkflowVideo[]>(
+  catalog: Catalog,
+  ...ids: NoInfer<Catalog[number]["id"]>[]
+): readonly WorkflowVideo[] {
+  return ids.map((id) => {
+    const video = catalog.find((item) => item.id === id)
+    if (!video) throw new Error(`Workflow recording not found: ${id}`)
+    return video
+  })
+}
 
 export const providerVideos = [
   {

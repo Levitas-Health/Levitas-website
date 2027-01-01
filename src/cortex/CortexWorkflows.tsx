@@ -1,5 +1,6 @@
+import { WorkflowShowcase } from "../components/WorkflowShowcase"
 import { WorkflowVideos } from "../components/WorkflowVideos"
-import { adminVideos, providerVideos } from "../workflow-videos"
+import { adminVideos, providerVideos, selectWorkflowVideos } from "../workflow-videos"
 import { CORTEX_ADMIN_URL, CORTEX_DEMO_URL, CORTEX_MARK_URL, CORTEX_PATH, CORTEX_PORTAL_PATH, CORTEX_PROVIDER_URL } from "./content"
 import "./cortex-workflows.css"
 
@@ -9,6 +10,11 @@ const phases = [
     label: "Intake and scheduling",
     heading: "Prepare before the visit starts.",
     description: "Give the front desk and care team the same patient and appointment context.",
+    videos: selectWorkflowVideos(
+      providerVideos,
+      "cortex-provider-registration",
+      "cortex-provider-duplicate-review",
+    ),
     points: [
       {
         title: "Register patients and catch possible duplicates",
@@ -29,6 +35,12 @@ const phases = [
     label: "Charting and documentation",
     heading: "Document with the chart in view.",
     description: "Work in a patient chart that keeps the encounter connected to the rest of the record.",
+    videos: selectWorkflowVideos(
+      providerVideos,
+      "cortex-provider-visit",
+      "cortex-provider-addendum",
+      "cortex-provider-records",
+    ),
     points: [
       {
         title: "Review prior care",
@@ -49,6 +61,12 @@ const phases = [
     label: "Orders and follow-up",
     heading: "Keep the work moving after the visit.",
     description: "Track results, referrals, and follow-up alongside the visit that generated them.",
+    videos: selectWorkflowVideos(
+      providerVideos,
+      "cortex-provider-eprescribing",
+      "cortex-provider-orders",
+      "cortex-provider-worklists",
+    ),
     points: [
       {
         title: "Place internal lab orders and review results",
@@ -101,7 +119,7 @@ export function CortexWorkflows() {
           </p>
           <div className="hero-actions">
             <a className="btn" href={CORTEX_PROVIDER_URL}>Open Cortex Provider <span aria-hidden="true">↗</span></a>
-            <a className="btn btn-ghost" href="#provider-videos">Watch walkthroughs</a>
+            <a className="btn btn-ghost" href="#prepare-demo">Watch walkthroughs</a>
             <a className="btn btn-ghost" href={CORTEX_DEMO_URL}>Request a Cortex demo</a>
           </div>
         </div>
@@ -118,52 +136,63 @@ export function CortexWorkflows() {
       </header>
 
       <nav className="cortex-workflow-jumps" aria-label="Clinical workflow sections">
-        <a href="#provider-videos">Provider videos<span aria-hidden="true">↓</span></a>
         {phases.map(({ id, label }) => (
           <a key={id} href={`#${id}`}>{label}<span aria-hidden="true">↓</span></a>
         ))}
-        <a href="#admin-videos">Admin videos<span aria-hidden="true">↓</span></a>
+        <a href="#prescribing">E-prescribing<span aria-hidden="true">↓</span></a>
+        <a href="#practice">Practice tools<span aria-hidden="true">↓</span></a>
+        <a href="#provider-videos">Video library<span aria-hidden="true">↓</span></a>
       </nav>
 
-      <WorkflowVideos id="provider-videos" title="Cortex Provider walkthroughs" videos={providerVideos} />
-
       <div className="cortex-workflow-phases">
-        {phases.map(({ id, label, heading, description, points }) => (
+        {phases.map(({ id, label, heading, description, points, videos }) => (
           <section id={id} key={id} aria-labelledby={`${id}-heading`} className="cortex-workflow-phase">
-            <div className="cortex-workflow-phase-intro">
-              <p className="kicker">{label}</p>
-              <h2 id={`${id}-heading`}>{heading}</h2>
-              <p>{description}</p>
+            <div>
+              <div className="cortex-workflow-phase-intro">
+                <p className="kicker">{label}</p>
+                <h2 id={`${id}-heading`}>{heading}</h2>
+                <p>{description}</p>
+              </div>
+              <dl className="cortex-workflow-points">
+                {points.map(({ title, detail }) => (
+                  <div key={title}>
+                    <dt>{title}</dt>
+                    <dd>{detail}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <dl className="cortex-workflow-points">
-              {points.map(({ title, detail }) => (
-                <div key={title}>
-                  <dt>{title}</dt>
-                  <dd>{detail}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="cortex-workflow-demo" id={id === "follow-up" ? "prescribing" : undefined}>
+              {id === "follow-up" && (
+                <p className="cortex-workflow-prescribing-note">
+                  The prescribing demo shows a chart-only medication plan. Pharmacy transmission requires an enabled
+                  ScriptSure or DoseSpot connection and an enrolled prescriber.
+                </p>
+              )}
+              <WorkflowShowcase id={`${id}-demo`} libraryHref="#provider-videos" videos={videos} />
+            </div>
           </section>
         ))}
       </div>
 
-      <section id="practice" className="cortex-workflow-practice" aria-labelledby="practice-heading">
-        <div className="cortex-workflow-practice-intro">
-          <h2 id="practice-heading">Tools for the whole practice</h2>
-          <p>Give staff their own workspace and connect systems around the clinical record.</p>
-          <a href={CORTEX_ADMIN_URL}>Open Cortex Admin <span aria-hidden="true">↗</span></a>
+      <section id="practice" className="cortex-workflow-admin" aria-labelledby="practice-heading">
+        <div className="cortex-workflow-practice">
+          <div className="cortex-workflow-practice-intro">
+            <h2 id="practice-heading">Tools for the whole practice</h2>
+            <p>Give staff their own workspace and connect systems around the clinical record.</p>
+            <a href={CORTEX_ADMIN_URL}>Open Cortex Admin <span aria-hidden="true">↗</span></a>
+          </div>
+          <dl>
+            {practiceAreas.map(({ title, detail }) => (
+              <div key={title}>
+                <dt>{title}</dt>
+                <dd>{detail}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <dl>
-          {practiceAreas.map(({ title, detail }) => (
-            <div key={title}>
-              <dt>{title}</dt>
-              <dd>{detail}</dd>
-            </div>
-          ))}
-        </dl>
+        <WorkflowShowcase id="practice-demo" libraryHref="#admin-videos" videos={adminVideos} />
       </section>
-
-      <WorkflowVideos id="admin-videos" title="Cortex Admin walkthroughs" videos={adminVideos} />
 
       <div className="cortex-workflow-related">
         <section aria-labelledby="ai-details">
@@ -184,6 +213,9 @@ export function CortexWorkflows() {
           <a href={CORTEX_PORTAL_PATH}>Explore Cortex Patient Portal <span aria-hidden="true">→</span></a>
         </section>
       </div>
+
+      <WorkflowVideos id="provider-videos" title="Cortex Provider walkthroughs" videos={providerVideos} />
+      <WorkflowVideos id="admin-videos" title="Cortex Admin walkthroughs" videos={adminVideos} />
     </div>
   )
 }

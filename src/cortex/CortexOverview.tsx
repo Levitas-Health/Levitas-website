@@ -1,3 +1,5 @@
+import { WorkflowShowcase } from "../components/WorkflowShowcase"
+import { portalVideos, providerVideos, selectWorkflowVideos } from "../workflow-videos"
 import {
   CORTEX_ADMIN_URL,
   CORTEX_CLINIC_PRICE,
@@ -11,6 +13,18 @@ import {
   CORTEX_WORKFLOWS_PATH,
 } from "./content"
 import "./cortex-overview.css"
+
+const providerLibraryHref = `${CORTEX_WORKFLOWS_PATH}#provider-videos`
+const portalLibraryHref = `${CORTEX_PORTAL_PATH}#portal-videos`
+
+const outpatientDayDemos = selectWorkflowVideos(
+  providerVideos,
+  "cortex-provider-registration",
+  "cortex-provider-visit",
+  "cortex-provider-worklists",
+)
+const portalSpotlightDemos = selectWorkflowVideos(portalVideos, "cortex-portal-visits")
+const homeProviderDemos = selectWorkflowVideos(providerVideos, "cortex-provider-visit")
 
 const visitStages = [
   {
@@ -51,7 +65,7 @@ export function CortexOverview() {
           <div className="hero-actions">
             <a className="btn" href={CORTEX_DEMO_URL}>Request a Cortex demo</a>
             <a className="btn btn-ghost" href="#cortex-pricing">See pricing</a>
-            <a className="btn btn-ghost" href={`${CORTEX_WORKFLOWS_PATH}#provider-videos`}>Watch walkthroughs</a>
+            <a className="btn btn-ghost" href="#cortex-visit-demo">Watch a workflow</a>
           </div>
         </div>
         <nav className="cortex-launch" aria-label="Cortex product sign-in">
@@ -84,17 +98,7 @@ export function CortexOverview() {
           <a className="cortex-text-link" href={CORTEX_WORKFLOWS_PATH}>Explore clinical workflows <span aria-hidden="true">→</span></a>
         </div>
         <div className="cortex-workflow-preview">
-          <figure>
-            <img
-              src="/cortex/provider-workflow.webp"
-              alt="Cortex Provider overview with appointments, messages, tasks, and quick actions"
-              width="1440"
-              height="775"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Cortex Provider shown with sample records</figcaption>
-          </figure>
+          <WorkflowShowcase id="cortex-visit-demo" videos={outpatientDayDemos} libraryHref={providerLibraryHref} />
           <ol className="cortex-visit-stages">
             {visitStages.map((stage) => (
               <li key={stage.anchor}>
@@ -133,17 +137,9 @@ export function CortexOverview() {
           </p>
           <div className="hero-actions">
             <a className="btn btn-ghost" href={CORTEX_PORTAL_PATH}>Explore the patient portal</a>
-            <a className="cortex-text-link" href={`${CORTEX_PORTAL_PATH}#portal-videos`}>Watch patient workflows <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <img
-          src="/cortex/portal-home.webp"
-          alt="Cortex Patient Portal home with links to health records, appointments, and messages"
-          width="1440"
-          height="840"
-          loading="lazy"
-          decoding="async"
-        />
+        <WorkflowShowcase id="cortex-patient-demo" videos={portalSpotlightDemos} libraryHref={portalLibraryHref} />
       </section>
 
       <div className="wrap cortex-overview-section">
@@ -186,12 +182,15 @@ export function CortexPricing({ inPricingPage = false }: { inPricingPage?: boole
 export function CortexHomePromo() {
   return (
     <section className="wrap cortex-home-promo" aria-labelledby="cortex-home-title">
-      <img src={CORTEX_MARK_URL} alt="" width="52" height="52" loading="lazy" />
-      <div>
-        <h2 id="cortex-home-title">Cortex EHR</h2>
+      <div className="cortex-home-promo-copy">
+        <div className="cortex-home-promo-title">
+          <img src={CORTEX_MARK_URL} alt="" width="44" height="44" loading="lazy" />
+          <h2 id="cortex-home-title">Cortex EHR</h2>
+        </div>
         <p>Scheduling, charting, and a patient portal in one outpatient EHR.</p>
+        <a className="btn" href={CORTEX_PATH}>Explore Cortex EHR <span aria-hidden="true">→</span></a>
       </div>
-      <a className="btn" href={CORTEX_PATH}>Explore Cortex EHR <span aria-hidden="true">→</span></a>
+      <WorkflowShowcase id="home-cortex-demo" videos={homeProviderDemos} libraryHref={providerLibraryHref} />
     </section>
   )
 }
