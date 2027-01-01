@@ -23,6 +23,7 @@ import { CortexPatientPortal } from "./cortex/CortexPatientPortal"
 import { CortexWorkflows } from "./cortex/CortexWorkflows"
 import { CORTEX_PATH, CORTEX_PORTAL_PATH, CORTEX_WORKFLOWS_PATH, cortexPages } from "./cortex/content"
 import type { DocPath } from "./routes"
+import "./pricing.css"
 
 type CortexPath = keyof typeof cortexPages
 
@@ -904,90 +905,64 @@ function ComparePage() {
 
 function Pricing() {
   return (
-    <div className="wrap doc-wrap">
+    <div className="wrap doc-wrap pricing-page">
       <div className="page-hero">
         <h1>Pricing for your practice</h1>
         <p className="lead">Explore starting rates for Cortex EHR and plans for Levitas Ambient.</p>
-        <p className="hero-actions">
+        <nav className="hero-actions" aria-label="Product pricing">
           <a className="btn btn-ghost" href="#cortex-pricing">Cortex EHR</a>
           <a className="btn btn-ghost" href="#ambient-pricing">Levitas Ambient</a>
-        </p>
+        </nav>
       </div>
 
-      <CortexPricing inPricingPage />
+      <div className="pricing-stack">
+        <CortexPricing inPricingPage />
 
-      <section className="doc-block" id="ambient-pricing" aria-labelledby="ambient-pricing-title">
-        <h2 className="product-logo-label" id="ambient-pricing-title">
-          <img src={AMBIENT_MARK_URL} alt="" width="36" height="36" />
-          Levitas Ambient pricing
-        </h2>
-        <p>Choose monthly or yearly billing for your ambient documentation plan.</p>
-      </section>
-      <div className="price-grid">
-        <article className="price-card">
-          <p className="kicker">Monthly</p>
-          <p className="price">
-            <span>${AMBIENT_PRICE}</span>
-            <small>per clinician / month</small>
-          </p>
-          <p>
-            USD. Billed monthly for each clinician who uses the ambient note. No per-note fee.
-          </p>
-          <ul>
-            <li>Chart context before the visit: medications, conditions, labs, prior notes</li>
-            <li>Linked evidence on every line that uses the record</li>
-            <li>Unlimited custom templates</li>
-            <li>The clinician verifies and approves each section, then signs</li>
-            <li>A copilot that answers in plain language and cites its sources</li>
-            <li>Writeback into the EHR</li>
-          </ul>
-          <div className="hero-actions">
-            <a className="btn" href={AMBIENT_URL}>
-              Open the ambient solution
-            </a>
-            <a className="btn btn-ghost" href="/pilot">
-              Request a pilot
-            </a>
+        <section className="pricing-product" id="ambient-pricing" aria-labelledby="ambient-pricing-title">
+          <div className="pricing-product-header">
+            <div>
+              <h2 className="product-logo-label" id="ambient-pricing-title">
+                <img src={AMBIENT_MARK_URL} alt="" width="36" height="36" />
+                Levitas Ambient pricing
+              </h2>
+              <p>Both billing plans include the same tools with no per-note fee. Prices are in USD.</p>
+            </div>
+            <div className="hero-actions">
+              <a className="btn" href={AMBIENT_URL}>Open Levitas Ambient</a>
+              <a className="btn btn-ghost" href="/pilot">Request a pilot</a>
+            </div>
           </div>
-        </article>
+          <dl className="cortex-rates" aria-label="Ambient billing plans in US dollars">
+            <div>
+              <dt>Monthly</dt>
+              <dd><strong>${AMBIENT_PRICE}</strong><span>per clinician, per month</span></dd>
+            </div>
+            <div>
+              <dt>Annual</dt>
+              <dd><strong>${AMBIENT_YEAR}</strong><span>per clinician, per year</span></dd>
+            </div>
+          </dl>
 
-        <article className="price-card">
-          <p className="kicker">Yearly</p>
-          <p className="price">
-            <span>${AMBIENT_YEAR}</span>
-            <small>per clinician / year</small>
-          </p>
-          <p>
-            USD. Billed once a year for each clinician who uses the ambient note. Same
-            product as the monthly plan. No per-note fee.
-          </p>
-          <ul>
-            <li>Chart context before the visit: medications, conditions, labs, prior notes</li>
-            <li>Linked evidence on every line that uses the record</li>
-            <li>Unlimited custom templates</li>
-            <li>The clinician verifies and approves each section, then signs</li>
-            <li>A copilot that answers in plain language and cites its sources</li>
-            <li>Writeback into the EHR</li>
-          </ul>
-          <div className="hero-actions">
-            <a className="btn" href={AMBIENT_URL}>
-              Open the ambient solution
-            </a>
-            <a className="btn btn-ghost" href="/pilot">
-              Request a pilot
-            </a>
+          <div className="pricing-inclusions">
+            <h3>Included in both plans</h3>
+            <ul>
+              <li>Chart context before the visit, including medications, conditions, labs, and prior notes</li>
+              <li>Linked evidence for notes that reference the chart</li>
+              <li>Unlimited custom templates</li>
+              <li>Clinician approval and signing</li>
+              <li>A copilot that answers in plain language and cites its sources</li>
+              <li>Writeback to the EHR</li>
+            </ul>
           </div>
-        </article>
+        </section>
       </div>
 
-      <section className="doc-block">
-        <h2>The rest of the platform</h2>
-        <p>
-          Voice agents, revenue cycle, and the patient app sit on the same record. They are
-          priced with the practice, not as a second ambient fee. Write{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or request a pilot and say
-          which rooms you want.
-        </p>
+      <section className="pricing-contact" aria-labelledby="practice-pricing-title">
+        <div>
+          <h2 id="practice-pricing-title">Practice-wide pricing</h2>
+          <p>Ask about pricing for voice agents, revenue cycle, and the patient app.</p>
+        </div>
+        <a className="btn btn-ghost" href={`mailto:${CONTACT_EMAIL}`}>Contact our team</a>
       </section>
     </div>
   )

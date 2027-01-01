@@ -153,13 +153,15 @@ export function CortexOverview() {
 
 export function CortexPricing({ inPricingPage = false }: { inPricingPage?: boolean }) {
   return (
-    <section className="cortex-pricing" id="cortex-pricing" aria-labelledby="cortex-pricing-title">
+    <section className={inPricingPage ? "cortex-pricing pricing-product" : "cortex-pricing"} id="cortex-pricing" aria-labelledby="cortex-pricing-title">
       <div className="cortex-pricing-copy">
-        <h2 className="product-logo-label" id="cortex-pricing-title">
-          <img src={CORTEX_MARK_URL} alt="" width="36" height="36" />
-          Cortex EHR pricing
-        </h2>
-        <p>Ask for a practice quote to confirm billing terms, onboarding, and the integrations you need.</p>
+        <div>
+          <h2 className="product-logo-label" id="cortex-pricing-title">
+            <img src={CORTEX_MARK_URL} alt="" width="36" height="36" />
+            Cortex EHR pricing
+          </h2>
+          <p>Ask for a practice quote to confirm billing terms, onboarding, and the integrations you need.</p>
+        </div>
         <div className="hero-actions">
           <a className="btn" href={CORTEX_DEMO_URL}>Request a quote</a>
           {inPricingPage && <a className="cortex-text-link" href={CORTEX_PATH}>Explore Cortex EHR <span aria-hidden="true">→</span></a>}

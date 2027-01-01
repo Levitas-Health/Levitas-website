@@ -423,7 +423,12 @@ p {
 }
 
 .nav-links .btn {
+  min-height: 44px;
+  padding: 0.65rem 1.15rem;
   color: var(--accent-ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .nav-drop {
@@ -2763,7 +2768,10 @@ a.feature-card:focus-visible .card-link {
   }
 
   .nav-pilot {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.65rem;
     font-size: 0.92rem;
     font-weight: 600;
     color: var(--accent-soft);
@@ -2809,10 +2817,6 @@ a.feature-card:focus-visible .card-link {
   .nav-links a[aria-current="page"] {
     color: var(--accent-hover);
     box-shadow: inset 3px 0 0 var(--accent);
-  }
-
-  .nav-links .btn {
-    color: var(--accent-ink);
   }
 
   .nav-links .btn {
