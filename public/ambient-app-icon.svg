@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Levitas Ambient</title>
+  <rect width="64" height="64" fill="#28243B"/>
+  <g transform="translate(12.8 12.8) scale(.6)">
+    <path fill="#EEEAF1" d="M4 44c10.6 0 14-9 18.2-18.5C26.5 15.7 32 6 44.5 6H60v8.2H44.5c-7.2 0-11 6.8-14.9 15.7C25.1 40.3 19.8 52.2 4 52.2V44Z"/>
+    <path fill="#B4A8C1" d="M23.5 58c6.3-5.3 9.9-12.5 13.2-19.7C40.4 30.4 44.6 22 55.3 22H60v8.2h-4.7c-4 0-6.6 4.4-10.5 12.8-2.7 5.8-6 11-9.8 15H23.5Z"/>
+  </g>
+</svg>

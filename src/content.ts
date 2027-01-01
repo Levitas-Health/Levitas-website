@@ -1,7 +1,7 @@
 export const COMPANY = "levitas"
 export const SITE_URL = "https://www.levitas.health"
 export const AMBIENT_URL = "https://ambient.levitas.health/"
-export const AMBIENT_MARK_URL = "/ambient-mark.svg"
+export const AMBIENT_MARK_URL = "/ambient-mark.svg?v=2"
 export const CONTACT_EMAIL = "hello@levitas.health"
 
 export const AMBIENT_PRICE = 99

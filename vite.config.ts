@@ -2,7 +2,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
-import { AMBIENT_MARK_URL, SITE_URL } from './src/content.ts'
+import { SITE_URL } from './src/content.ts'
 import { cortexPages } from './src/cortex/content.ts'
 
 const productPages = {
@@ -11,7 +11,7 @@ const productPages = {
     title: 'Ambient solution — levitas',
     description: 'See how Levitas Ambient helps clinicians document visits and review draft notes with the evidence attached.',
     image: '/ambient-mark.png',
-    icon: AMBIENT_MARK_URL,
+    icon: '/ambient-app-icon.svg',
   },
   '/pricing': {
     title: 'Pricing — levitas',
